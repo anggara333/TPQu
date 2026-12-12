@@ -1,0 +1,7 @@
+TPQu/
+├── resources/
+│   └── icon.png  <-- logo kamu
+├── www/
+│   └── index.html
+├── capacitor.config.js
+└── package.json
