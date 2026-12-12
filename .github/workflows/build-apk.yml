@@ -9,13 +9,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -25,14 +29,11 @@ jobs:
 
       - name: Init Capacitor Android
         run: |
-          ls -la
-          cat capacitor.config.js
           mkdir -p www
-          echo "<h1>Loading TPQu...</h1>" > www/index.html
           npx cap add android
           npx cap sync android
 
-      - name: Build APK
+      - name: Build APK Debug
         run: |
           cd android
           chmod +x gradlew
@@ -43,3 +44,4 @@ jobs:
         with:
           name: TPQu-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
