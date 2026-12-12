@@ -3,8 +3,15 @@ const config = {
   appName: 'TPQu',
   webDir: 'www',
   backgroundColor: '#0D9488',
-  android: {
-    allowMixedContent: true
+  server: {
+    androidScheme: 'https',
+    cleartext: true
+  },
+  plugins: {
+    SplashScreen: {
+      launchShowDuration: 0,
+      backgroundColor: '#0D9488'
+    }
   }
 };
 
