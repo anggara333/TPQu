@@ -2,9 +2,9 @@ const config = {
   appId: 'com.tpqu.app',
   appName: 'TPQu',
   webDir: 'www',
-  server: {
-    url: 'https://tpqu-kamu.com',
-    cleartext: true
+  backgroundColor: '#0D9488',
+  android: {
+    allowMixedContent: true
   }
 };
 
