@@ -4,15 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TPQu</title>
-<style>
-  body{margin:0;background:#0D9488;color:white;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column}
-  .loader{width:40px;height:40px;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;margin-top:16px}
-  @keyframes spin{to{transform:rotate(360deg)}}
-</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:sans-serif}</style>
 </head>
-<body>
-  <h1 style="margin:0">TPQu</h1>
-  <p style="opacity:.8">Memuat aplikasi...</p>
-  <div class="loader"></div>
+<body class="bg-[#E9F1F0] text-slate-700">
+
+<!-- Header -->
+<header class="bg-white/90 sticky top-0 z-20 border-b border-teal-100">
+  <div class="flex items-center gap-2 px-4 py-3">
+    <span class="w-9 h-9 bg-teal-600 rounded-xl flex items-center justify-center text-white font-bold">TQ</span>
+    <span class="font-bold text-teal-900 text-lg">TPQu</span>
+    <span class="ml-auto text-xs bg-teal-100 text-teal-800 px-2 py-1 rounded-full">OFFLINE</span>
+  </div>
+</header>
+
+<main class="p-4">
+  <!-- Beranda -->
+  <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+    <h1 class="text-xl font-bold text-teal-900">Selamat Datang di TPQu!</h1>
+    <p class="text-slate-500 mt-1 mb-4">Kelola santri, guru, dan pelajaran dalam satu tempat. Mode offline.</p>
+    <div class="flex gap-2">
+      <a href="#santri" class="bg-teal-600 text-white px-4 py-2 rounded-xl text-sm font-medium">Lihat Santri</a>
+      <button onclick="tambahSantri()" class="border border-teal-600 text-teal-600 px-4 py-2 rounded-xl text-sm font-medium">+ Tambah Santri</button>
+    </div>
+  </div>
+
+  <!-- Form Tambah -->
+  <div class="bg-white rounded-2xl shadow-sm p-5 mb-4">
+    <h2 class="font-bold text-teal-900 mb-3">Tambah Santri (Offline)</h2>
+    <input id="nama" placeholder="Nama Santri" class="w-full border rounded-xl px-3 py-2 mb-2">
+    <input id="tgl" type="date" class="w-full border rounded-xl px-3 py-2 mb-2">
+    <button onclick="tambahSantri()" class="w-full bg-teal-600 text-white py-2 rounded-xl font-medium">Simpan</button>
+  </div>
+
+  <!-- List Santri -->
+  <div id="santri" class="bg-white rounded-2xl shadow-sm p-5">
+    <h2 class="font-bold text-teal-900 mb-3">Daftar Santri</h2>
+    <div id="list" class="flex flex-col gap-2"></div>
+    <p id="kosong" class="text-slate-400 text-sm">Belum ada santri.</p>
+  </div>
+</main>
+
+<script>
+// Hitung umur: tahun bulan hari
+function hitungUmur(tgl){
+  if(!tgl) return '-';
+  let lahir = new Date(tgl);
+  let now = new Date();
+  let y = now.getFullYear() - lahir.getFullYear();
+  let m = now.getMonth() - lahir.getMonth();
+  let d = now.getDate() - lahir.getDate();
+  if(d < 0){ m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if(m < 0){ y--; m += 12; }
+  return y + ' thn ' + m + ' bln ' + d + ' hr';
+}
+
+function load(){
+  let data = JSON.parse(localStorage.getItem('santri') || '[]');
+  let list = document.getElementById('list');
+  document.getElementById('kosong').style.display = data.length ? 'none' : 'block';
+  list.innerHTML = data.map((s,i) => `
+    <div class="flex justify-between items-center border rounded-xl px-3 py-2">
+      <div><b>${s.nama}</b><br><span class="text-xs text-slate-500">${s.tgl} • ${hitungUmur(s.tgl)}</span></div>
+      <button onclick="hapus(${i})" class="text-red-500 text-sm">Hapus</button>
+    </div>`).join('');
+}
+
+function tambahSantri(){
+  let nama = document.getElementById('nama').value.trim();
+  let tgl = document.getElementById('tgl').value;
+  if(!nama) return alert('Isi nama dulu');
+  let data = JSON.parse(localStorage.getItem('santri') || '[]');
+  data.push({nama, tgl});
+  localStorage.setItem('santri', JSON.stringify(data));
+  document.getElementById('nama').value = '';
+  load();
+}
+
+function hapus(i){
+  let data = JSON.parse(localStorage.getItem('santri') || '[]');
+  data.splice(i,1);
+  localStorage.setItem('santri', JSON.stringify(data));
+  load();
+}
+load();
+</script>
 </body>
 </html>
