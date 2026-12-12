@@ -5,87 +5,182 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TPQu</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<style>body{font-family:sans-serif}</style>
+<script>
+tailwind.config = { theme: { extend: { colors: { teal: { DEFAULT:'#0D9488', dark:'#0F766E', deep:'#134E4A', mint:'#CCFBF1', soft:'#F0FDFD' } } } } }
+</script>
+<style>
+  #drawer{ transition: transform .28s ease; }
+  #overlay{ transition: opacity .28s ease; }
+  .page{display:none} .page.active{display:block}
+  .menu-active{ background:#0D9488 !important; color:white !important; }
+  .menu-active svg{ color:white !important; }
+</style>
 </head>
-<body class="bg-[#E9F1F0] text-slate-700">
+<body class="bg-[#E9F1F0] text-slate-700 overflow-x-hidden">
 
-<!-- Header -->
-<header class="bg-white/90 sticky top-0 z-20 border-b border-teal-100">
-  <div class="flex items-center gap-2 px-4 py-3">
-    <span class="w-9 h-9 bg-teal-600 rounded-xl flex items-center justify-center text-white font-bold">TQ</span>
-    <span class="font-bold text-teal-900 text-lg">TPQu</span>
-    <span class="ml-auto text-xs bg-teal-100 text-teal-800 px-2 py-1 rounded-full">OFFLINE</span>
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeDrawer()" class="fixed inset-0 bg-black/40 z-40 opacity-0 pointer-events-none"></div>
+
+<!-- DRAWER ANDROID - BISA DI-DRAG -->
+<aside id="drawer" class="fixed left-0 top-0 h-full w-[270px] max-w-[85vw] bg-[#F6FBFA] p-4 shadow-xl z-50 -translate-x-full flex flex-col">
+  <div class="flex items-center justify-between mb-6">
+    <span class="flex items-center gap-2 font-bold text-xl text-teal-deep">
+      <span class="w-9 h-9 bg-teal rounded-xl flex items-center justify-center text-white text-sm">TQ</span> TPQu
+    </span>
+    <button onclick="closeDrawer()" class="text-2xl px-1">&times;</button>
+  </div>
+  <nav class="flex flex-col gap-1">
+    <button onclick="showPage('beranda')" id="m-beranda" class="menu-active flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left">
+      🏠 Beranda
+    </button>
+    <button onclick="showPage('santri')" id="m-santri" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-teal-mint text-left">
+      👥 Santri <span id="badgeSantri" class="ml-auto bg-teal text-white text-xs px-2 py-0.5 rounded-full">0</span>
+    </button>
+    <button onclick="showPage('guru')" id="m-guru" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-teal-mint text-left">
+      🎓 Guru
+    </button>
+    <button onclick="showPage('pelajaran')" id="m-pelajaran" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-teal-mint text-left">
+      📖 Pelajaran
+    </button>
+  </nav>
+  <div class="mt-auto text-center text-xs text-slate-400">© 2026 TPQu • Offline</div>
+</aside>
+
+<!-- HEADER -->
+<header class="bg-white/90 backdrop-blur border-b border-teal-100 sticky top-0 z-30">
+  <div class="flex items-center gap-2 px-4 py-2">
+    <button onclick="openDrawer()" class="p-2 border border-teal text-teal rounded-lg bg-white">☰</button>
+    <span id="judul" class="font-bold text-teal-deep">Beranda</span>
+    <span class="ml-auto text-xs bg-teal-mint text-teal-deep px-2 py-1 rounded-full">OFFLINE</span>
   </div>
 </header>
 
+<!-- AREA GESER BUAT BUKA DRAWER - swipe dari kiri -->
+<div id="edge" class="fixed left-0 top-0 h-full w-[18px] z-30"></div>
+
 <main class="p-4">
-  <!-- Beranda -->
-  <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
-    <h1 class="text-xl font-bold text-teal-900">Selamat Datang di TPQu!</h1>
-    <p class="text-slate-500 mt-1 mb-4">Kelola santri, guru, dan pelajaran dalam satu tempat. Mode offline.</p>
-    <div class="flex gap-2">
-      <a href="#santri" class="bg-teal-600 text-white px-4 py-2 rounded-xl text-sm font-medium">Lihat Santri</a>
-      <button onclick="tambahSantri()" class="border border-teal-600 text-teal-600 px-4 py-2 rounded-xl text-sm font-medium">+ Tambah Santri</button>
+
+  <!-- ============ PAGE BERANDA ============ -->
+  <div id="page-beranda" class="page active">
+    <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+      <h1 class="text-xl font-bold text-teal-deep">👋 <span id="sapa">Selamat Datang</span>, Admin!</h1>
+      <p class="text-slate-500 mt-1 mb-4">Selamat datang di TPQu. Kelola santri, guru, dan pelajaran dalam satu tempat.</p>
+      <div class="flex gap-2 flex-wrap">
+        <button onclick="showPage('santri')" class="bg-teal text-white px-4 py-2 rounded-xl text-sm font-medium">👥 Lihat Santri</button>
+        <button onclick="showPage('santri'); document.getElementById('formSantri').scrollIntoView({behavior:'smooth'})" class="border border-teal text-teal px-4 py-2 rounded-xl text-sm font-medium">+ Tambah Santri</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4">
+      <div onclick="showPage('santri')" class="bg-white rounded-2xl shadow-sm p-5">
+        <div class="flex items-center gap-2 mb-1"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint text-xl">👥</span><h2 class="font-bold text-teal-deep">Santri</h2><span class="ml-auto text-xs bg-teal-mint px-2 py-1 rounded-full"><span id="countSantri">0</span> santri</span></div>
+        <p class="text-slate-500 text-sm">Data santri, absensi, dan nilai.</p>
+      </div>
+      <div onclick="showPage('guru')" class="bg-white rounded-2xl shadow-sm p-5">
+        <div class="flex items-center gap-2 mb-1"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint text-xl">🎓</span><h2 class="font-bold text-teal-deep">Guru</h2></div>
+        <p class="text-slate-500 text-sm">Data guru dan pengajar.</p>
+      </div>
+      <div onclick="showPage('pelajaran')" class="bg-white rounded-2xl shadow-sm p-5">
+        <div class="flex items-center gap-2 mb-1"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint text-xl">📖</span><h2 class="font-bold text-teal-deep">Pelajaran</h2></div>
+        <p class="text-slate-500 text-sm">Jadwal dan mata pelajaran.</p>
+      </div>
     </div>
   </div>
 
-  <!-- Form Tambah -->
-  <div class="bg-white rounded-2xl shadow-sm p-5 mb-4">
-    <h2 class="font-bold text-teal-900 mb-3">Tambah Santri (Offline)</h2>
-    <input id="nama" placeholder="Nama Santri" class="w-full border rounded-xl px-3 py-2 mb-2">
-    <input id="tgl" type="date" class="w-full border rounded-xl px-3 py-2 mb-2">
-    <button onclick="tambahSantri()" class="w-full bg-teal-600 text-white py-2 rounded-xl font-medium">Simpan</button>
+  <!-- ============ PAGE SANTRI ============ -->
+  <div id="page-santri" class="page">
+    <div id="formSantri" class="bg-white rounded-2xl shadow-sm p-5 mb-4">
+      <h2 class="font-bold text-teal-deep mb-3">Tambah Santri</h2>
+      <input id="nama" placeholder="Nama Santri" class="w-full border rounded-xl px-3 py-2.5 mb-2">
+      <select id="jk" class="w-full border rounded-xl px-3 py-2.5 mb-2"><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select>
+      <input id="tgl" type="date" class="w-full border rounded-xl px-3 py-2.5 mb-2">
+      <input id="hp" placeholder="No HP (opsional)" class="w-full border rounded-xl px-3 py-2.5 mb-3">
+      <button onclick="tambahSantri()" class="w-full bg-teal text-white py-2.5 rounded-xl font-medium">Simpan Santri</button>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm p-5">
+      <h2 class="font-bold text-teal-deep mb-3">Daftar Santri</h2>
+      <div id="list" class="flex flex-col gap-2"></div>
+      <p id="kosong" class="text-slate-400 text-sm text-center py-4">Belum ada santri. Tambah dulu di atas.</p>
+    </div>
   </div>
 
-  <!-- List Santri -->
-  <div id="santri" class="bg-white rounded-2xl shadow-sm p-5">
-    <h2 class="font-bold text-teal-900 mb-3">Daftar Santri</h2>
-    <div id="list" class="flex flex-col gap-2"></div>
-    <p id="kosong" class="text-slate-400 text-sm">Belum ada santri.</p>
-  </div>
+  <!-- ============ PAGE GURU / PELAJARAN ============ -->
+  <div id="page-guru" class="page"><div class="bg-white rounded-2xl p-6 text-center"><div class="text-4xl mb-2">🎓</div><h2 class="font-bold">Guru</h2><p class="text-slate-500 text-sm mt-1">Segera hadir di versi offline.</p></div></div>
+  <div id="page-pelajaran" class="page"><div class="bg-white rounded-2xl p-6 text-center"><div class="text-4xl mb-2">📖</div><h2 class="font-bold">Pelajaran</h2><p class="text-slate-500 text-sm mt-1">Segera hadir di versi offline.</p></div></div>
+
 </main>
 
 <script>
-// Hitung umur: tahun bulan hari
+// --- DRAWER DRAG ---
+let startX = 0, dragging = false;
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+
+function openDrawer(){
+  drawer.style.transform = 'translateX(0)';
+  overlay.style.opacity = '1'; overlay.style.pointerEvents = 'auto';
+}
+function closeDrawer(){
+  drawer.style.transform = 'translateX(-100%)';
+  overlay.style.opacity = '0'; overlay.style.pointerEvents = 'none';
+}
+// Swipe dari pinggir kiri buat buka
+document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; if(startX < 25) dragging = true; }, {passive:true});
+document.addEventListener('touchmove', e => { if(!dragging) return; let x = e.touches[0].clientX; if(x > 30) openDrawer(); }, {passive:true});
+document.addEventListener('touchend', () => dragging = false);
+// Swipe ke kiri buat nutup drawer
+drawer.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
+drawer.addEventListener('touchmove', e => { if(startX - e.touches[0].clientX > 70) closeDrawer(); }, {passive:true});
+
+// --- NAVIGASI PAGE ---
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('menu-active'));
+  document.getElementById('m-'+p)?.classList.add('menu-active');
+  document.getElementById('judul').innerText = p.charAt(0).toUpperCase() + p.slice(1);
+  closeDrawer(); window.scrollTo({top:0});
+}
+
+// --- SAPAAN ---
+let jam = new Date().getHours();
+document.getElementById('sapa').innerText = jam>=5&&jam<11?'Selamat Pagi':jam>=11&&jam<15?'Selamat Siang':jam>=15&&jam<18?'Selamat Sore':'Selamat Malam';
+
+// --- UMUR TAHUN BULAN HARI ---
 function hitungUmur(tgl){
   if(!tgl) return '-';
-  let lahir = new Date(tgl);
-  let now = new Date();
-  let y = now.getFullYear() - lahir.getFullYear();
-  let m = now.getMonth() - lahir.getMonth();
-  let d = now.getDate() - lahir.getDate();
-  if(d < 0){ m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
-  if(m < 0){ y--; m += 12; }
-  return y + ' thn ' + m + ' bln ' + d + ' hr';
+  let l = new Date(tgl), n = new Date();
+  let y = n.getFullYear()-l.getFullYear(), m = n.getMonth()-l.getMonth(), d = n.getDate()-l.getDate();
+  if(d<0){ m--; d += new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
+  if(m<0){ y--; m+=12; }
+  return y+' thn '+m+' bln '+d+' hr';
 }
-
 function load(){
-  let data = JSON.parse(localStorage.getItem('santri') || '[]');
-  let list = document.getElementById('list');
-  document.getElementById('kosong').style.display = data.length ? 'none' : 'block';
-  list.innerHTML = data.map((s,i) => `
-    <div class="flex justify-between items-center border rounded-xl px-3 py-2">
-      <div><b>${s.nama}</b><br><span class="text-xs text-slate-500">${s.tgl} • ${hitungUmur(s.tgl)}</span></div>
-      <button onclick="hapus(${i})" class="text-red-500 text-sm">Hapus</button>
+  let data = JSON.parse(localStorage.getItem('santri')||'[]');
+  document.getElementById('badgeSantri').innerText = data.length;
+  document.getElementById('countSantri').innerText = data.length;
+  document.getElementById('kosong').style.display = data.length ? 'none':'block';
+  document.getElementById('list').innerHTML = data.map((s,i)=>`
+    <div class="flex justify-between items-center border rounded-xl px-3 py-2.5">
+      <div><b>${s.nama}</b> <span class="text-xs bg-teal-mint px-1.5 py-0.5 rounded">${s.jk}</span><br>
+      <span class="text-xs text-slate-500">${s.tgl||'-'} • ${hitungUmur(s.tgl)} • ${s.hp||'-'}</span></div>
+      <button onclick="hapus(${i})" class="text-red-500 text-sm px-2">Hapus</button>
     </div>`).join('');
 }
-
 function tambahSantri(){
   let nama = document.getElementById('nama').value.trim();
   let tgl = document.getElementById('tgl').value;
   if(!nama) return alert('Isi nama dulu');
-  let data = JSON.parse(localStorage.getItem('santri') || '[]');
-  data.push({nama, tgl});
+  let data = JSON.parse(localStorage.getItem('santri')||'[]');
+  data.push({nama, jk:document.getElementById('jk').value, tgl, hp:document.getElementById('hp').value});
   localStorage.setItem('santri', JSON.stringify(data));
-  document.getElementById('nama').value = '';
-  load();
+  document.getElementById('nama').value=''; document.getElementById('hp').value='';
+  load(); alert('Santri tersimpan!');
 }
-
 function hapus(i){
-  let data = JSON.parse(localStorage.getItem('santri') || '[]');
-  data.splice(i,1);
-  localStorage.setItem('santri', JSON.stringify(data));
-  load();
+  if(!confirm('Hapus santri ini?')) return;
+  let data = JSON.parse(localStorage.getItem('santri')||'[]');
+  data.splice(i,1); localStorage.setItem('santri', JSON.stringify(data)); load();
 }
 load();
 </script>
