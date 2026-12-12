@@ -25,9 +25,11 @@ jobs:
 
       - name: Init Capacitor Android
         run: |
+          ls -la
+          cat capacitor.config.js
           mkdir -p www
           echo "<h1>Loading TPQu...</h1>" > www/index.html
-          npx cap add android || true
+          npx cap add android
           npx cap sync android
 
       - name: Build APK
