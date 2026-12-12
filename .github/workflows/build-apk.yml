@@ -9,16 +9,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -28,11 +23,19 @@ jobs:
 
       - name: Init Capacitor Android
         run: |
-          ls -la
-          cat capacitor.config.js
           mkdir -p www
           npx cap add android
           npx cap sync android
+
+      - name: Generate Icon TPQu
+        run: |
+          # Kalau ada icon.png, generate. Kalau belum ada, skip biar ngga merah
+          if [ -f "resources/icon.png" ]; then
+            npx @capacitor/assets generate --android --iconBackgroundColor '#0D9488' --iconBackgroundColorDark '#0D9488'
+            npx cap sync android
+          else
+            echo "icon.png belum ada, pakai icon default dulu"
+          fi
 
       - name: Build APK
         run: |
