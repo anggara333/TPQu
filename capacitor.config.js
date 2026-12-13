@@ -1,18 +1,12 @@
-const config = {
+import type { CapacitorConfig } from '@capacitor/cli';
+
+const config: CapacitorConfig = {
   appId: 'com.tpqu.app',
   appName: 'TPQu',
   webDir: 'www',
-  backgroundColor: '#0D9488',
   server: {
-    androidScheme: 'https',
-    cleartext: true
-  },
-  plugins: {
-    SplashScreen: {
-      launchShowDuration: 0,
-      backgroundColor: '#0D9488'
-    }
+    androidScheme: 'https'
   }
 };
 
-module.exports = config;
+export default config;
