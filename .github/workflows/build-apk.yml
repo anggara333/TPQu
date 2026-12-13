@@ -40,6 +40,41 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Tambah Izin Penyimpanan Android
+        run: |
+          FILE="android/app/src/main/AndroidManifest.xml"
+          echo "=== SEBELUM ==="
+          cat "$FILE"
+          # 1. Tambah izin storage + media (Android 10-14)
+          python3 - << 'PY'
+          import pathlib
+          p = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          t = p.read_text()
+          izin = [
+              "android.permission.READ_EXTERNAL_STORAGE",
+              "android.permission.WRITE_EXTERNAL_STORAGE",
+              "android.permission.READ_MEDIA_IMAGES",
+              "android.permission.READ_MEDIA_VIDEO",
+              "android.permission.READ_MEDIA_AUDIO",
+          ]
+          for iz in izin:
+              if iz not in t:
+                  t = t.replace(
+                      "<uses-permission android:name=\"android.permission.INTERNET\" />",
+                      "<uses-permission android:name=\"android.permission.INTERNET\" />\n    <uses-permission android:name=\"" + iz + "\" />"
+                  )
+          # Kalau INTERNET ngga ketemu, taruh sebelum <application
+          if "READ_EXTERNAL_STORAGE" not in t:
+              add = "\n".join([f'    <uses-permission android:name="{x}" />' for x in izin])
+              t = t.replace("<application", add + "\n    <application", 1)
+          # 2. Legacy storage biar bisa nulis ke Download di Android 10-12
+          if "requestLegacyExternalStorage" not in t:
+              t = t.replace("<application", '<application android:requestLegacyExternalStorage="true"', 1)
+          p.write_text(t)
+          print("=== SESUDAH ===")
+          print(p.read_text())
+          PY
+
       - name: Build APK
         run: |
           cd android
