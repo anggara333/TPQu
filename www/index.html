@@ -37,23 +37,24 @@
       <h1 class="text-xl font-bold text-teal-deep flex items-center gap-2"><svg class="icon w-7 h-7 text-teal" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75V19.5A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V9.75" /></svg><span id="sapa">Selamat Datang</span>, Admin!</h1>
       <p class="text-slate-500 mt-1 mb-4">Selamat datang di TPQu. Kelola santri, guru, dan pelajaran dalam satu tempat.</p>
       <div class="flex gap-2 flex-wrap">
-        <button onclick="showPage('santri')" class="flex items-center gap-1.5 bg-teal text-white px-4 py-2 rounded-xl text-sm font-medium">Lihat Santri</button>
-        <button onclick="showPage('guru')" class="flex items-center gap-1.5 border border-teal text-teal px-4 py-2 rounded-xl text-sm font-medium">Lihat Guru</button>
+        <button onclick="showPage('santri')" class="flex items-center gap-1.5 bg-teal text-white px-4 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" /></svg> Lihat Santri</button>
+        <button onclick="showPage('guru')" class="flex items-center gap-1.5 border border-teal text-teal px-4 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 0 1 15.48 0M12 19.938c-2.127-.59-3.863-1.44-5.01-2.37M12 19.938c2.127-.59 3.863-1.44 5.01-2.37m-10.02 2.37 3.07-3.07m6.95 3.07-3.07-3.07M12 3.75l7.5 3.75L12 11.25 4.5 7.5 12 3.75Z" /></svg> Lihat Guru</button>
       </div>
     </div>
     <div class="grid md:grid-cols-3 gap-4">
-      <div onclick="showPage('santri')" class="bg-white rounded-2xl shadow-sm p-5"><div class="flex items-center gap-2 mb-2"><h2 class="font-bold text-teal-deep">Santri</h2><span class="ml-auto text-xs bg-teal-mint px-2 py-1 rounded-full"><span id="countSantri">0</span> santri</span></div><p class="text-slate-500 text-sm">Data santri, absensi, dan nilai.</p></div>
-      <div onclick="showPage('guru')" class="bg-white rounded-2xl shadow-sm p-5"><div class="flex items-center gap-2 mb-2"><h2 class="font-bold text-teal-deep">Guru</h2><span class="ml-auto text-xs bg-teal-mint px-2 py-1 rounded-full"><span id="countGuru">0</span> guru</span></div><p class="text-slate-500 text-sm">Data guru dan pengajar.</p></div>
-      <div onclick="showPage('pelajaran')" class="bg-white rounded-2xl shadow-sm p-5"><h2 class="font-bold text-teal-deep">Pelajaran</h2><p class="text-slate-500 text-sm">Jadwal dan mata pelajaran.</p></div>
+      <div onclick="showPage('santri')" class="bg-white rounded-2xl shadow-sm p-5"><div class="flex items-center gap-2 mb-2"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint"><svg class="icon w-7 h-7 text-teal" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" /></svg></span><h2 class="font-bold text-teal-deep">Santri</h2><span class="ml-auto text-xs bg-teal-mint px-2 py-1 rounded-full"><span id="countSantri">0</span> santri</span></div><p class="text-slate-500 text-sm">Data santri, absensi, dan nilai.</p></div>
+      <div onclick="showPage('guru')" class="bg-white rounded-2xl shadow-sm p-5"><div class="flex items-center gap-2 mb-2"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint"><svg class="icon w-7 h-7 text-teal" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 0 1 15.48 0M12 19.938c-2.127-.59-3.863-1.44-5.01-2.37M12 19.938c2.127-.59 3.863-1.44 5.01-2.37m-10.02 2.37 3.07-3.07m6.95 3.07-3.07-3.07M12 3.75l7.5 3.75L12 11.25 4.5 7.5 12 3.75Z" /></svg></span><h2 class="font-bold text-teal-deep">Guru</h2><span class="ml-auto text-xs bg-teal-mint px-2 py-1 rounded-full"><span id="countGuru">0</span> guru</span></div><p class="text-slate-500 text-sm">Data guru dan pengajar.</p></div>
+      <div onclick="showPage('pelajaran')" class="bg-white rounded-2xl shadow-sm p-5"><div class="flex items-center gap-2 mb-2"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint"><svg class="icon w-7 h-7 text-teal" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.966 8.966 0 0 0-6-2.292" /></svg></span><h2 class="font-bold text-teal-deep">Pelajaran</h2></div><p class="text-slate-500 text-sm">Jadwal dan mata pelajaran.</p></div>
     </div>
   </div>
 
+  <!-- SANTRI -->
   <div id="page-santri" class="page">
     <div class="bg-white/90 border border-teal-100/60 rounded-2xl shadow-sm p-4 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div><h1 class="text-xl font-bold text-teal-deep">Data Santri</h1><p class="text-slate-500 text-sm">Total: <span id="totalSantri">0</span> santri</p></div>
         <div class="flex gap-2">
-          <button type="button" onclick="exportPDF('santri')" class="flex items-center gap-1.5 border border-red-300 text-red-600 px-3 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg> <span id="labelExportSantri">Export PDF</span></button>
+          <button type="button" onclick="bukaModalExport('santri')" class="flex items-center gap-1.5 border border-red-300 text-red-600 px-3 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg> Export PDF</button>
           <button onclick="openModal('modalCreateSantri')" class="flex items-center gap-1.5 bg-teal text-white px-4 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg> Tambah</button>
         </div>
       </div>
@@ -64,12 +65,13 @@
     </div>
   </div>
 
+  <!-- GURU -->
   <div id="page-guru" class="page">
     <div class="bg-white/90 border border-teal-100/60 rounded-2xl shadow-sm p-4 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div><h1 class="text-xl font-bold text-teal-deep">Data Guru</h1><p class="text-slate-500 text-sm">Total: <span id="totalGuru">0</span> guru</p></div>
         <div class="flex gap-2">
-          <button type="button" onclick="exportPDF('guru')" class="flex items-center gap-1.5 border border-red-300 text-red-600 px-3 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg> <span id="labelExportGuru">Export PDF</span></button>
+          <button type="button" onclick="bukaModalExport('guru')" class="flex items-center gap-1.5 border border-red-300 text-red-600 px-3 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg> Export PDF</button>
           <button onclick="openModal('modalCreateGuru')" class="flex items-center gap-1.5 bg-teal text-white px-4 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg> Tambah</button>
         </div>
       </div>
@@ -83,28 +85,28 @@
   <div id="page-pelajaran" class="page"><div class="bg-white rounded-2xl p-6 text-center"><h2 class="font-bold">Pelajaran</h2><p class="text-slate-500 text-sm">Segera hadir.</p></div></div>
 </main>
 
+<!-- BOTTOM NAV - ICON BALIK SEMUA -->
 <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-teal-100 z-40">
   <div class="grid grid-cols-4 max-w-lg mx-auto">
-    <button onclick="showPage('beranda')" id="b-beranda" class="bottom-active flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500 relative"><span class="bottom-ind absolute top-0 w-10 h-1 bg-teal rounded-full"></span>Beranda</button>
-    <button onclick="showPage('santri')" id="b-santri" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500 relative"><span class="bottom-ind absolute top-0 w-10 h-1 bg-teal rounded-full"></span>Santri <span id="badgeSantri" class="absolute top-1 right-6 bg-teal text-white text-[10px] min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span></button>
-    <button onclick="showPage('guru')" id="b-guru" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500 relative"><span class="bottom-ind absolute top-0 w-10 h-1 bg-teal rounded-full"></span>Guru <span id="badgeGuru" class="absolute top-1 right-6 bg-teal text-white text-[10px] min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span></button>
-    <button onclick="showPage('pelajaran')" id="b-pelajaran" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500 relative"><span class="bottom-ind absolute top-0 w-10 h-1 bg-teal rounded-full"></span>Pelajaran</button>
+    <button onclick="showPage('beranda')" id="b-beranda" class="bottom-active flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500 relative"><span class="bottom-ind absolute top-0 w-10 h-1 bg-teal rounded-full"></span><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75V19.5A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V9.75" /></svg>Beranda</button>
+    <button onclick="showPage('santri')" id="b-santri" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500 relative"><span class="bottom-ind absolute top-0 w-10 h-1 bg-teal rounded-full"></span><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" /></svg>Santri <span id="badgeSantri" class="absolute top-1 right-6 bg-teal text-white text-[10px] min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span></button>
+    <button onclick="showPage('guru')" id="b-guru" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500 relative"><span class="bottom-ind absolute top-0 w-10 h-1 bg-teal rounded-full"></span><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 0 1 15.48 0M12 19.938c-2.127-.59-3.863-1.44-5.01-2.37M12 19.938c2.127-.59 3.863-1.44 5.01-2.37m-10.02 2.37 3.07-3.07m6.95 3.07-3.07-3.07M12 3.75l7.5 3.75L12 11.25 4.5 7.5 12 3.75Z" /></svg>Guru <span id="badgeGuru" class="absolute top-1 right-6 bg-teal text-white text-[10px] min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span></button>
+    <button onclick="showPage('pelajaran')" id="b-pelajaran" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500 relative"><span class="bottom-ind absolute top-0 w-10 h-1 bg-teal rounded-full"></span><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.966 8.966 0 0 0-6-2.292" /></svg>Pelajaran</button>
   </div>
 </nav>
 
+<!-- MODAL EXPORT PDF - PILIH NAMA + TEMPAT -->
+<div id="modalExport" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalExport')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-md bg-white rounded-2xl p-6"><div class="flex justify-between mb-1"><h2 class="font-bold text-lg text-teal-deep flex items-center gap-2"><svg class="icon text-red-500" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg> Simpan PDF</h2><button onclick="closeModal('modalExport')" class="text-2xl">&times;</button></div><p id="exportInfo" class="text-sm text-slate-500 mb-4">Pilih nama file & tempat penyimpanan.</p><input type="hidden" id="exportTipe"><div class="space-y-3"><div><label class="text-sm font-medium">Nama File</label><div class="flex items-center gap-1"><input id="exportNama" class="flex-1 border rounded-xl px-3 py-2.5"><span class="text-sm text-slate-400">.pdf</span></div><p class="text-xs text-slate-400 mt-1">Contoh: Laporan-Santri-TPQu</p></div><div><label class="text-sm font-medium">Simpan Ke</label><div class="grid grid-cols-3 gap-2 mt-1"><label class="cursor-pointer"><input type="radio" name="exportLokasi" value="Download" checked class="peer sr-only"><div class="peer-checked:bg-teal peer-checked:text-white peer-checked:border-teal border rounded-xl p-3 text-center"><svg class="icon mx-auto mb-1" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg><div class="text-xs font-medium">Download</div><div class="text-[10px] opacity-70">Mudah dicari</div></div></label><label class="cursor-pointer"><input type="radio" name="exportLokasi" value="Documents" class="peer sr-only"><div class="peer-checked:bg-teal peer-checked:text-white peer-checked:border-teal border rounded-xl p-3 text-center"><svg class="icon mx-auto mb-1" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg><div class="text-xs font-medium">Documents</div><div class="text-[10px] opacity-70">Dokumen</div></div></label><label class="cursor-pointer"><input type="radio" name="exportLokasi" value="TPQu" class="peer sr-only"><div class="peer-checked:bg-teal peer-checked:text-white peer-checked:border-teal border rounded-xl p-3 text-center"><svg class="icon mx-auto mb-1" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" /></svg><div class="text-xs font-medium">Folder TPQu</div><div class="text-[10px] opacity-70">Khusus TPQu</div></div></label></div></div><div class="bg-teal-soft rounded-xl p-3 text-xs text-teal-deep"><b>Lokasi file nanti:</b><br><span id="exportPreview">Download / Laporan-Santri-TPQu.pdf</span></div></div><div class="flex gap-2 mt-4"><button onclick="closeModal('modalExport')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 text-sm">Batal</button><button id="btnSimpanPDF" onclick="simpanPDF()" class="flex-1 px-4 py-2.5 rounded-xl bg-red-500 text-white text-sm font-medium flex items-center justify-center gap-1.5"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg> Simpan PDF</button></div></div></div>
+
+<!-- MODAL SANTRI -->
 <div id="modalCreateSantri" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalCreateSantri')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-lg bg-white rounded-2xl p-6 max-h-[90vh] overflow-y-auto"><div class="flex justify-between mb-4"><h2 class="font-bold text-lg text-teal-deep">Tambah Santri</h2><button onclick="closeModal('modalCreateSantri')" class="text-2xl">&times;</button></div><form id="formSantri" onsubmit="return false" class="space-y-3"><div><label class="text-sm font-medium">Nama *</label><input id="s-nama" class="w-full border rounded-xl px-3 py-2"></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">NIS *</label><input id="s-nis" readonly class="w-full border rounded-xl px-3 py-2 bg-slate-50"></div><div><label class="text-sm font-medium">Jenis Kelamin *</label><select id="s-jk" class="w-full border rounded-xl px-3 py-2"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">Tanggal Lahir</label><input id="s-tgl" type="date" class="w-full border rounded-xl px-3 py-2"></div><div><label class="text-sm font-medium">No HP</label><input id="s-hp" class="w-full border rounded-xl px-3 py-2"></div></div><div><label class="text-sm font-medium">Alamat</label><textarea id="s-alamat" rows="2" class="w-full border rounded-xl px-3 py-2"></textarea></div><div class="flex justify-end gap-2"><button type="button" onclick="closeModal('modalCreateSantri')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Batal</button><button type="button" onclick="simpanSantri()" class="px-4 py-2 rounded-xl bg-teal text-white text-sm font-medium">Simpan</button></div></form></div></div>
 <div id="modalEditSantri" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalEditSantri')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-lg bg-white rounded-2xl p-6 max-h-[90vh] overflow-y-auto"><div class="flex justify-between mb-4"><h2 class="font-bold text-lg text-teal-deep">Edit Santri</h2><button onclick="closeModal('modalEditSantri')" class="text-2xl">&times;</button></div><input type="hidden" id="se-id"><div class="space-y-3"><div><label class="text-sm font-medium">Nama *</label><input id="se-nama" class="w-full border rounded-xl px-3 py-2"></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">NIS *</label><input id="se-nis" readonly class="w-full border rounded-xl px-3 py-2 bg-slate-50"></div><div><label class="text-sm font-medium">Jenis Kelamin *</label><select id="se-jk" class="w-full border rounded-xl px-3 py-2"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">Tanggal Lahir</label><input id="se-tgl" type="date" class="w-full border rounded-xl px-3 py-2"></div><div><label class="text-sm font-medium">No HP</label><input id="se-hp" class="w-full border rounded-xl px-3 py-2"></div></div><div><label class="text-sm font-medium">Alamat</label><textarea id="se-alamat" rows="2" class="w-full border rounded-xl px-3 py-2"></textarea></div><div class="flex justify-end gap-2"><button onclick="closeModal('modalEditSantri')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="updateSantri()" class="px-4 py-2 rounded-xl bg-teal text-white text-sm font-medium">Update</button></div></div></div></div>
-<div id="modalDeleteSantri" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalDeleteSantri')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-sm bg-white rounded-2xl p-6 text-center"><h2 class="font-bold text-lg">Hapus Santri?</h2><p class="text-sm text-slate-500 mt-1">Yakin mau hapus <b id="sd-nama"></b><br>NIS: <span id="sd-nis"></span> ?</p><input type="hidden" id="sd-id"><div class="flex gap-2 mt-5"><button onclick="closeModal('modalDeleteSantri')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="hapusSantri()" class="flex-1 px-4 py-2.5 rounded-xl bg-red-500 text-white text-sm">Ya, Hapus</button></div></div></div>
+<div id="modalDeleteSantri" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalDeleteSantri')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-sm bg-white rounded-2xl p-6 text-center"><div class="w-16 h-16 mx-auto mb-3 flex items-center justify-center rounded-full bg-red-50"><svg class="icon w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916" /></svg></div><h2 class="font-bold text-lg">Hapus Santri?</h2><p class="text-sm text-slate-500 mt-1">Yakin mau hapus <b id="sd-nama"></b><br>NIS: <span id="sd-nis"></span> ?</p><input type="hidden" id="sd-id"><div class="flex gap-2 mt-5"><button onclick="closeModal('modalDeleteSantri')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="hapusSantri()" class="flex-1 px-4 py-2.5 rounded-xl bg-red-500 text-white text-sm">Ya, Hapus</button></div></div></div>
 
+<!-- MODAL GURU -->
 <div id="modalCreateGuru" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalCreateGuru')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-lg bg-white rounded-2xl p-6 max-h-[90vh] overflow-y-auto"><div class="flex justify-between mb-4"><h2 class="font-bold text-lg text-teal-deep">Tambah Guru</h2><button onclick="closeModal('modalCreateGuru')" class="text-2xl">&times;</button></div><form id="formGuru" onsubmit="return false" class="space-y-3"><div><label class="text-sm font-medium">Nama *</label><input id="g-nama" class="w-full border rounded-xl px-3 py-2"></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">NIP *</label><input id="g-nip" readonly class="w-full border rounded-xl px-3 py-2 bg-slate-50"></div><div><label class="text-sm font-medium">Jenis Kelamin *</label><select id="g-jk" class="w-full border rounded-xl px-3 py-2"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">Tanggal Lahir</label><input id="g-tgl" type="date" class="w-full border rounded-xl px-3 py-2"></div><div><label class="text-sm font-medium">No HP</label><input id="g-hp" class="w-full border rounded-xl px-3 py-2"></div></div><div><label class="text-sm font-medium">Mata Pelajaran</label><select id="g-mapel" class="w-full border rounded-xl px-3 py-2"><option>Iqro</option><option>Al-Quran</option><option>Bahasa Arab</option><option>Akhlak</option><option>Fiqih</option><option>Lainnya</option></select></div><div><label class="text-sm font-medium">Alamat</label><textarea id="g-alamat" rows="2" class="w-full border rounded-xl px-3 py-2"></textarea></div><div class="flex justify-end gap-2"><button type="button" onclick="closeModal('modalCreateGuru')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Batal</button><button type="button" onclick="simpanGuru()" class="px-4 py-2 rounded-xl bg-teal text-white text-sm font-medium">Simpan</button></div></form></div></div>
 <div id="modalEditGuru" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalEditGuru')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-lg bg-white rounded-2xl p-6 max-h-[90vh] overflow-y-auto"><div class="flex justify-between mb-4"><h2 class="font-bold text-lg text-teal-deep">Edit Guru</h2><button onclick="closeModal('modalEditGuru')" class="text-2xl">&times;</button></div><input type="hidden" id="ge-id"><div class="space-y-3"><div><label class="text-sm font-medium">Nama *</label><input id="ge-nama" class="w-full border rounded-xl px-3 py-2"></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">NIP *</label><input id="ge-nip" readonly class="w-full border rounded-xl px-3 py-2 bg-slate-50"></div><div><label class="text-sm font-medium">Jenis Kelamin *</label><select id="ge-jk" class="w-full border rounded-xl px-3 py-2"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">Tanggal Lahir</label><input id="ge-tgl" type="date" class="w-full border rounded-xl px-3 py-2"></div><div><label class="text-sm font-medium">No HP</label><input id="ge-hp" class="w-full border rounded-xl px-3 py-2"></div></div><div><label class="text-sm font-medium">Mata Pelajaran</label><select id="ge-mapel" class="w-full border rounded-xl px-3 py-2"><option>Iqro</option><option>Al-Quran</option><option>Bahasa Arab</option><option>Akhlak</option><option>Fiqih</option><option>Lainnya</option></select></div><div><label class="text-sm font-medium">Alamat</label><textarea id="ge-alamat" rows="2" class="w-full border rounded-xl px-3 py-2"></textarea></div><div class="flex justify-end gap-2"><button onclick="closeModal('modalEditGuru')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="updateGuru()" class="px-4 py-2 rounded-xl bg-teal text-white text-sm font-medium">Update</button></div></div></div></div>
-<div id="modalDeleteGuru" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalDeleteGuru')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-sm bg-white rounded-2xl p-6 text-center"><h2 class="font-bold text-lg">Hapus Guru?</h2><p class="text-sm text-slate-500 mt-1">Yakin mau hapus <b id="gd-nama"></b><br>NIP: <span id="gd-nip"></span> ?</p><input type="hidden" id="gd-id"><div class="flex gap-2 mt-5"><button onclick="closeModal('modalDeleteGuru')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="hapusGuru()" class="flex-1 px-4 py-2.5 rounded-xl bg-red-500 text-white text-sm">Ya, Hapus</button></div></div></div>
-
-<script type="module">
-import { Filesystem, Directory } from 'https://cdn.jsdelivr.net/npm/@capacitor/filesystem@6.0.0/dist/esm/index.js';
-import { Share } from 'https://cdn.jsdelivr.net/npm/@capacitor/share@6.0.0/dist/esm/index.js';
-window.CapFilesystem = Filesystem; window.CapDirectory = Directory; window.CapShare = Share;
-</script>
+<div id="modalDeleteGuru" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalDeleteGuru')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-sm bg-white rounded-2xl p-6 text-center"><div class="w-16 h-16 mx-auto mb-3 flex items-center justify-center rounded-full bg-red-50"><svg class="icon w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916" /></svg></div><h2 class="font-bold text-lg">Hapus Guru?</h2><p class="text-sm text-slate-500 mt-1">Yakin mau hapus <b id="gd-nama"></b><br>NIP: <span id="gd-nip"></span> ?</p><input type="hidden" id="gd-id"><div class="flex gap-2 mt-5"><button onclick="closeModal('modalDeleteGuru')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="hapusGuru()" class="flex-1 px-4 py-2.5 rounded-xl bg-red-500 text-white text-sm">Ya, Hapus</button></div></div></div>
 
 <script>
 // --- PAGE ---
@@ -118,16 +120,38 @@ function showPage(p){
 }
 let jam=new Date().getHours(); document.getElementById('sapa').innerText = jam>=5&&jam<11?'Selamat Pagi':jam>=11&&jam<15?'Selamat Siang':jam>=15&&jam<18?'Selamat Sore':'Selamat Malam';
 
-// --- EXPORT PDF - SIMPAN BENERAN KE DOWNLOAD ---
+// --- EXPORT PDF + MODAL PILIH NAMA & TEMPAT ---
 function loadScript(src){ return new Promise((res, rej)=>{ if(document.querySelector('script[src="'+src+'"]')) return res(); let s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
-async function exportPDF(tipe){
+function bukaModalExport(tipe){
+  const data = tipe==='santri' ? getSantri() : getGuru();
+  if(!data.length) return alert('Belum ada data ' + tipe + ' untuk di-export');
+  document.getElementById('exportTipe').value = tipe;
+  document.getElementById('exportNama').value = 'Laporan-' + (tipe==='santri'?'Santri':'Guru') + '-TPQu';
+  document.getElementById('exportInfo').innerText = 'Total ' + data.length + ' ' + tipe + ' akan di-export ke PDF.';
+  document.querySelector('input[name="exportLokasi"][value="Download"]').checked = true;
+  updateExportPreview();
+  openModal('modalExport');
+}
+function updateExportPreview(){
+  const nama = document.getElementById('exportNama').value || 'Laporan-TPQu';
+  const lokasi = document.querySelector('input[name="exportLokasi"]:checked')?.value || 'Download';
+  document.getElementById('exportPreview').innerText = lokasi + ' / ' + nama + '.pdf';
+}
+document.addEventListener('input', e=>{ if(e.target.id==='exportNama') updateExportPreview(); });
+document.addEventListener('change', e=>{ if(e.target.name==='exportLokasi') updateExportPreview(); });
+
+async function simpanPDF(){
+  const tipe = document.getElementById('exportTipe').value;
   const isSantri = tipe==='santri';
   const data = isSantri ? getSantri() : getGuru();
-  if(!data.length) return alert('Belum ada data ' + tipe + ' untuk di-export');
-  const label = document.getElementById(isSantri?'labelExportSantri':'labelExportGuru');
-  const labelAsli = label.innerText;
+  let nama = (document.getElementById('exportNama').value || '').trim().replace(/[^a-zA-Z0-9-_ ]/g,'').trim();
+  if(!nama) nama = 'Laporan-' + (isSantri?'Santri':'Guru') + '-TPQu';
+  const lokasi = document.querySelector('input[name="exportLokasi"]:checked')?.value || 'Download';
+  const namaFile = nama + '.pdf';
+  const btn = document.getElementById('btnSimpanPDF');
+  const teksAsli = btn.innerHTML;
   try{
-    label.innerText = 'Membuat PDF...';
+    btn.innerHTML = 'Menyimpan...'; btn.disabled = true;
     if(!window.jspdf || !window.jspdf.jsPDF) await loadScript('https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js');
     if(!window.jspdf.jsPDF.API.autoTable) await loadScript('https://unpkg.com/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js');
     const { jsPDF } = window.jspdf;
@@ -139,42 +163,40 @@ async function exportPDF(tipe){
     const head = isSantri ? [['No','Nama','NIS','JK','Tgl Lahir','Umur','No HP']] : [['No','Nama','NIP','JK','Tgl Lahir','Umur','Mapel','No HP']];
     const body = data.map((x,i)=> isSantri ? [i+1, x.nama, x.nis, x.jk==='L'?'Laki-laki':'Perempuan', formatTgl(x.tgl), hitungUmur(x.tgl), x.hp||'-'] : [i+1, x.nama, x.nip, x.jk==='L'?'Laki-laki':'Perempuan', formatTgl(x.tgl), hitungUmur(x.tgl), x.mapel, x.hp||'-']);
     doc.autoTable({ head, body, startY: 26, headStyles:{ fillColor:[13,148,136] }, styles:{ fontSize:9, cellPadding:3 }, alternateRowStyles:{ fillColor:[240,253,253] } });
-
-    const namaFile = 'Laporan-' + (isSantri?'Santri':'Guru') + '-TPQu.pdf';
-    // 1. Coba simpan pakai Capacitor Filesystem (cara APK yang bener)
-    if(window.CapFilesystem){
-      // base64 tanpa prefix data:application/pdf;base64,
-      const base64 = doc.output('datauristring').split(',')[1];
-      // Simpan ke Documents (terbaca di File Manager)
-      const hasil = await window.CapFilesystem.writeFile({ path: 'Download/' + namaFile, data: base64, directory: window.CapDirectory.Documents, recursive: true });
-      // Buka sheet Share / Open biar bisa langsung dibuka / disimpan ke Download
-      try{
-        await window.CapShare.share({ title: namaFile, url: hasil.uri, dialogTitle: 'Simpan / Buka PDF TPQu' });
-        showToast(isSantri?'toastSantri':'toastGuru','PDF tersimpan! Pilih Simpan ke Download di menu Share.');
-      }catch(e){
-        showToast(isSantri?'toastSantri':'toastGuru','PDF tersimpan di: ' + hasil.uri);
+    const base64 = doc.output('datauristring').split(',')[1];
+    const Cap = window.Capacitor;
+    let pathTampil = lokasi + ' / ' + namaFile;
+    if(Cap && Cap.Plugins && Cap.Plugins.Filesystem){
+      const FS = Cap.Plugins.Filesystem;
+      const path = lokasi==='Download' ? 'Download/' + namaFile : lokasi==='Documents' ? namaFile : 'TPQu/' + namaFile;
+      const dir = lokasi==='Download' ? 'DOCUMENTS' : lokasi==='Documents' ? 'DOCUMENTS' : 'DOCUMENTS';
+      // Di Android, DOCUMENTS + Download/ = folder Download beneran
+      const hasil = await FS.writeFile({ path, data: base64, directory: dir, recursive: true });
+      pathTampil = hasil.uri || pathTampil;
+      // Buka Share Sheet biar user bisa pilih mau disimpan / dikirim ke mana lagi
+      if(Cap.Plugins.Share){
+        try{ await Cap.Plugins.Share.share({ title: namaFile, url: hasil.uri, dialogTitle: 'Simpan PDF ke...' }); }catch(e){}
       }
-      label.innerText = labelAsli;
-      return;
+      showToast(isSantri?'toastSantri':'toastGuru','PDF tersimpan di: ' + pathTampil);
+    } else {
+      const blob = doc.output('blob');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download=namaFile; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 2000);
+      showToast(isSantri?'toastSantri':'toastGuru','PDF berhasil di-download ke: ' + pathTampil);
     }
-    // 2. Fallback browser biasa
-    const blob = doc.output('blob');
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href=url; a.download=namaFile; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url), 2000);
-    showToast(isSantri?'toastSantri':'toastGuru','PDF berhasil di-download!');
+    closeModal('modalExport');
   }catch(e){
-    console.log('PDF error:', e);
-    alert('Gagal export: ' + e.message + '\nCoba nyalakan internet sekali lalu ulangi.');
+    alert('Gagal simpan PDF: ' + e.message);
   }finally{
-    label.innerText = labelAsli;
+    btn.innerHTML = teksAsli; btn.disabled = false;
   }
 }
 
 // --- UMUM ---
 function openModal(id){ if(id==='modalCreateSantri'){ resetFormSantri(); document.getElementById('s-nis').value = buatNIS(); } if(id==='modalCreateGuru'){ resetFormGuru(); document.getElementById('g-nip').value = buatNIP(); } document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
-function showToast(id,msg){ let t=document.getElementById(id); t.innerText=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),4000); }
+function showToast(id,msg){ let t=document.getElementById(id); t.innerText=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),5000); }
 function hitungUmur(tgl){ if(!tgl) return '-'; let l=new Date(tgl), n=new Date(); let y=n.getFullYear()-l.getFullYear(), m=n.getMonth()-l.getMonth(), d=n.getDate()-l.getDate(); if(d<0){ m--; d+=new Date(n.getFullYear(),n.getMonth(),0).getDate(); } if(m<0){ y--; m+=12; } return y+' thn '+m+' bln '+d+' hr'; }
 function formatTgl(t){ if(!t) return '-'; return new Date(t).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}); }
 function resetFormSantri(){ document.getElementById('formSantri').reset(); document.getElementById('s-nama').value=''; document.getElementById('s-nis').value=''; document.getElementById('s-jk').value='L'; document.getElementById('s-tgl').value=''; document.getElementById('s-hp').value=''; document.getElementById('s-alamat').value=''; }
