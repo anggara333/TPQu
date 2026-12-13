@@ -10,9 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -34,15 +36,15 @@ jobs:
       - name: Init Capacitor Android
         run: |
           rm -rf android
+          npx cap init TPQu com.tpqu.app --web-dir=www || true
           npx cap add android
           npx cap sync android
 
-      - name: Build APK - retry kalau kena 429
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
-          # Coba 3x, kalau kena 429 tunggu 30 detik lalu coba lagi
-          ./gradlew assembleDebug --stacktrace || sleep 30 && ./gradlew assembleDebug --stacktrace || sleep 60 && ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug --stacktrace || sleep 30 && ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
