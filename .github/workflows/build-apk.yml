@@ -36,7 +36,7 @@ jobs:
       - name: Init Capacitor Android
         run: |
           rm -rf android
-          npx cap init TPQu com.tpqu.app --web-dir=www || true
+          rm -f capacitor.config.ts
           npx cap add android
           npx cap sync android
 
