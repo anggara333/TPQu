@@ -1,6 +1,4 @@
-import type { CapacitorConfig } from '@capacitor/cli';
-
-const config: CapacitorConfig = {
+module.exports = {
   appId: 'com.tpqu.app',
   appName: 'TPQu',
   webDir: 'www',
@@ -8,5 +6,3 @@ const config: CapacitorConfig = {
     androidScheme: 'https'
   }
 };
-
-export default config;
