@@ -16,11 +16,14 @@
   .bottom-active .bottom-ind{opacity:1;transform:scaleX(1)}
   .bottom-ind{opacity:0;transform:scaleX(0);transition:all .2s}
   body{padding-bottom:72px}
+  /* BIAR TABEL NGGA KEPOTONG */
+  table{border-collapse:collapse}
+  th, td{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+  td .nama-cell{white-space:nowrap}
 </style>
 </head>
 <body class="bg-[#E9F1F0] text-slate-700">
 
-<!-- HEADER -->
 <header class="bg-white/90 border-b border-teal-100 sticky top-0 z-30">
   <div class="flex items-center gap-2 px-4 py-3">
     <span class="w-9 h-9 bg-teal rounded-xl flex items-center justify-center text-white"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 0 1 15.48 0M12 19.938c-2.127-.59-3.863-1.44-5.01-2.37M12 19.938c2.127-.59 3.863-1.44 5.01-2.37m-10.02 2.37 3.07-3.07m6.95 3.07-3.07-3.07M12 3.75l7.5 3.75L12 11.25 4.5 7.5 12 3.75Z" /></svg></span>
@@ -31,7 +34,6 @@
 </header>
 
 <main class="p-4">
-  <!-- BERANDA -->
   <div id="page-beranda" class="page active">
     <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
       <h1 class="text-xl font-bold text-teal-deep flex items-center gap-2"><svg class="icon w-7 h-7 text-teal" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75V19.5A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V9.75" /></svg><span id="sapa">Selamat Datang</span>, Admin!</h1>
@@ -54,13 +56,13 @@
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div><h1 class="text-xl font-bold text-teal-deep">Data Santri</h1><p class="text-slate-500 text-sm">Total: <span id="totalSantri">0</span> santri</p></div>
         <div class="flex gap-2">
-          <button onclick="exportPDF('santri')" class="flex items-center gap-1.5 border border-red-300 text-red-600 px-3 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg> Export PDF</button>
+          <button type="button" id="btnExportSantri" onclick="exportPDF('santri')" class="flex items-center gap-1.5 border border-red-300 text-red-600 px-3 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg> <span id="labelExportSantri">Export PDF</span></button>
           <button onclick="openModal('modalCreateSantri')" class="flex items-center gap-1.5 bg-teal text-white px-4 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg> Tambah</button>
         </div>
       </div>
       <input oninput="loadSantri()" id="cariSantri" placeholder="Cari nama / NIS..." class="w-full border rounded-xl px-3 py-2.5 mb-3">
       <div id="toastSantri" class="hidden mb-3 p-3 rounded-xl bg-teal-mint text-teal-deep text-sm"></div>
-      <div class="overflow-x-auto"><table class="w-full text-sm min-w-[680px]"><thead><tr class="text-left border-b border-teal-100 text-teal-deep"><th class="py-3 px-2 text-center">Nama</th><th class="py-3 px-2 text-center">NIS</th><th class="py-3 px-2 text-center">JK</th><th class="py-3 px-2 text-center">Tgl Lahir</th><th class="py-3 px-2 text-center">Umur</th><th class="py-3 px-2 text-center">No HP</th><th class="py-3 px-2 text-center">Aksi</th></tr></thead><tbody id="tbodySantri"></tbody></table></div>
+      <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0"><table class="w-full text-sm"><thead><tr class="text-left border-b border-teal-100 text-teal-deep"><th class="py-3 px-3 whitespace-nowrap">Nama</th><th class="py-3 px-3 whitespace-nowrap">NIS</th><th class="py-3 px-3 whitespace-nowrap">JK</th><th class="py-3 px-3 whitespace-nowrap">Tgl Lahir</th><th class="py-3 px-3 whitespace-nowrap">Umur</th><th class="py-3 px-3 whitespace-nowrap">No HP</th><th class="py-3 px-3 whitespace-nowrap text-center">Aksi</th></tr></thead><tbody id="tbodySantri"></tbody></table></div>
       <p id="kosongSantri" class="py-8 text-center text-slate-400 text-sm">Belum ada santri. Klik Tambah dulu.</p>
     </div>
   </div>
@@ -71,13 +73,13 @@
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div><h1 class="text-xl font-bold text-teal-deep">Data Guru</h1><p class="text-slate-500 text-sm">Total: <span id="totalGuru">0</span> guru</p></div>
         <div class="flex gap-2">
-          <button onclick="exportPDF('guru')" class="flex items-center gap-1.5 border border-red-300 text-red-600 px-3 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg> Export PDF</button>
+          <button type="button" id="btnExportGuru" onclick="exportPDF('guru')" class="flex items-center gap-1.5 border border-red-300 text-red-600 px-3 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg> <span id="labelExportGuru">Export PDF</span></button>
           <button onclick="openModal('modalCreateGuru')" class="flex items-center gap-1.5 bg-teal text-white px-4 py-2 rounded-xl text-sm font-medium"><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg> Tambah</button>
         </div>
       </div>
       <input oninput="loadGuru()" id="cariGuru" placeholder="Cari nama / NIP..." class="w-full border rounded-xl px-3 py-2.5 mb-3">
       <div id="toastGuru" class="hidden mb-3 p-3 rounded-xl bg-teal-mint text-teal-deep text-sm"></div>
-      <div class="overflow-x-auto"><table class="w-full text-sm min-w-[680px]"><thead><tr class="text-left border-b border-teal-100 text-teal-deep"><th class="py-3 px-2 text-center">Nama</th><th class="py-3 px-2 text-center">NIP</th><th class="py-3 px-2 text-center">JK</th><th class="py-3 px-2 text-center">Tgl Lahir</th><th class="py-3 px-2 text-center">Umur</th><th class="py-3 px-2 text-center">Mapel</th><th class="py-3 px-2 text-center">No HP</th><th class="py-3 px-2 text-center">Aksi</th></tr></thead><tbody id="tbodyGuru"></tbody></table></div>
+      <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0"><table class="w-full text-sm"><thead><tr class="text-left border-b border-teal-100 text-teal-deep"><th class="py-3 px-3 whitespace-nowrap">Nama</th><th class="py-3 px-3 whitespace-nowrap">NIP</th><th class="py-3 px-3 whitespace-nowrap">JK</th><th class="py-3 px-3 whitespace-nowrap">Tgl Lahir</th><th class="py-3 px-3 whitespace-nowrap">Umur</th><th class="py-3 px-3 whitespace-nowrap">Mapel</th><th class="py-3 px-3 whitespace-nowrap">No HP</th><th class="py-3 px-3 whitespace-nowrap text-center">Aksi</th></tr></thead><tbody id="tbodyGuru"></tbody></table></div>
       <p id="kosongGuru" class="py-8 text-center text-slate-400 text-sm">Belum ada guru. Klik Tambah dulu.</p>
     </div>
   </div>
@@ -85,7 +87,6 @@
   <div id="page-pelajaran" class="page"><div class="bg-white rounded-2xl p-6 text-center"><h2 class="font-bold">Pelajaran</h2><p class="text-slate-500 text-sm">Segera hadir.</p></div></div>
 </main>
 
-<!-- BOTTOM NAVIGATION - KAYAK APP ANDROID -->
 <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-teal-100 z-40">
   <div class="grid grid-cols-4 max-w-lg mx-auto">
     <button onclick="showPage('beranda')" id="b-beranda" class="bottom-active flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-slate-500 relative"><span class="bottom-ind absolute top-0 w-10 h-1 bg-teal rounded-full"></span><svg class="icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75V19.5A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V9.75" /></svg>Beranda</button>
@@ -117,21 +118,56 @@ function showPage(p){
 }
 let jam=new Date().getHours(); document.getElementById('sapa').innerText = jam>=5&&jam<11?'Selamat Pagi':jam>=11&&jam<15?'Selamat Siang':jam>=15&&jam<18?'Selamat Sore':'Selamat Malam';
 
-// --- EXPORT PDF DOWNLOAD BENERAN (jsPDF) ---
-function exportPDF(tipe){
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
+// --- EXPORT PDF - FIX TOTAL, ANTI GAGAL ---
+let pdfLagiLoading = false;
+function loadScript(src){
+  return new Promise((res, rej)=>{
+    if(document.querySelector('script[src="'+src+'"]')) return res();
+    let s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s);
+  });
+}
+async function exportPDF(tipe){
   const isSantri = tipe==='santri';
   const data = isSantri ? getSantri() : getGuru();
   if(!data.length) return alert('Belum ada data ' + tipe + ' untuk di-export');
-  doc.setFontSize(16); doc.setTextColor(19,78,74);
-  doc.text('Laporan Data ' + (isSantri?'Santri':'Guru') + ' TPQu', 14, 14);
-  doc.setFontSize(10); doc.setTextColor(100,100,100);
-  doc.text('Total: ' + data.length + ' ' + tipe + '  •  Dicetak: ' + new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}), 14, 20);
-  const head = isSantri ? [['No','Nama','NIS','JK','Tgl Lahir','Umur','No HP']] : [['No','Nama','NIP','JK','Tgl Lahir','Umur','Mapel','No HP']];
-  const body = data.map((x,i)=> isSantri ? [i+1, x.nama, x.nis, x.jk==='L'?'Laki-laki':'Perempuan', formatTgl(x.tgl), hitungUmur(x.tgl), x.hp||'-'] : [i+1, x.nama, x.nip, x.jk==='L'?'Laki-laki':'Perempuan', formatTgl(x.tgl), hitungUmur(x.tgl), x.mapel, x.hp||'-']);
-  doc.autoTable({ head, body, startY: 26, headStyles:{ fillColor:[13,148,136] }, styles:{ fontSize:9, cellPadding:3 }, alternateRowStyles:{ fillColor:[240,253,253] } });
-  doc.save('Laporan-' + (isSantri?'Santri':'Guru') + '-TPQu.pdf');
+  const label = document.getElementById(isSantri?'labelExportSantri':'labelExportGuru');
+  const labelAsli = label.innerText;
+  try{
+    label.innerText = 'Menyiapkan PDF...';
+    // Kalau jsPDF belum ke-load (CDN ke-block), load ulang pakai unpkg
+    if(!window.jspdf || !window.jspdf.jsPDF){
+      await loadScript('https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js');
+    }
+    if(!window.jspdf || !window.jspdf.jsPDF) throw new Error('jsPDF gagal load');
+    // autoTable kadang belum nempel, load ulang
+    if(!window.jspdf.jsPDF.API.autoTable){
+      await loadScript('https://unpkg.com/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js');
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
+    doc.setFontSize(16); doc.setTextColor(19,78,74);
+    doc.text('Laporan Data ' + (isSantri?'Santri':'Guru') + ' TPQu', 14, 14);
+    doc.setFontSize(10); doc.setTextColor(100,100,100);
+    doc.text('Total: ' + data.length + ' ' + tipe + '  •  Dicetak: ' + new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}), 14, 20);
+    const head = isSantri ? [['No','Nama','NIS','JK','Tgl Lahir','Umur','No HP']] : [['No','Nama','NIP','JK','Tgl Lahir','Umur','Mapel','No HP']];
+    const body = data.map((x,i)=> isSantri ? [i+1, x.nama, x.nis, x.jk==='L'?'Laki-laki':'Perempuan', formatTgl(x.tgl), hitungUmur(x.tgl), x.hp||'-'] : [i+1, x.nama, x.nip, x.jk==='L'?'Laki-laki':'Perempuan', formatTgl(x.tgl), hitungUmur(x.tgl), x.mapel, x.hp||'-']);
+    doc.autoTable({ head, body, startY: 26, headStyles:{ fillColor:[13,148,136] }, styles:{ fontSize:9, cellPadding:3 }, alternateRowStyles:{ fillColor:[240,253,253] } });
+    // Cara download yang aman di WebView Android
+    const blob = doc.output('blob');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'Laporan-' + (isSantri?'Santri':'Guru') + '-TPQu.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    showToast(isSantri?'toastSantri':'toastGuru','PDF berhasil di-download!');
+  }catch(e){
+    console.log('PDF error, fallback print:', e);
+    // FALLBACK: kalau jsPDF bener-bener ke-block, pakai print -> Save as PDF
+    alert('Library PDF ke-block, pakai cara Print -> Save as PDF ya');
+    window.print();
+  }finally{
+    label.innerText = labelAsli;
+  }
 }
 
 // --- UMUM ---
@@ -143,11 +179,10 @@ function formatTgl(t){ if(!t) return '-'; return new Date(t).toLocaleDateString(
 function resetFormSantri(){ document.getElementById('formSantri').reset(); document.getElementById('s-nama').value=''; document.getElementById('s-nis').value=''; document.getElementById('s-jk').value='L'; document.getElementById('s-tgl').value=''; document.getElementById('s-hp').value=''; document.getElementById('s-alamat').value=''; }
 function resetFormGuru(){ document.getElementById('formGuru').reset(); document.getElementById('g-nama').value=''; document.getElementById('g-nip').value=''; document.getElementById('g-jk').value='L'; document.getElementById('g-tgl').value=''; document.getElementById('g-hp').value=''; document.getElementById('g-mapel').value='Iqro'; document.getElementById('g-alamat').value=''; }
 
-// --- ICON AKSI HEROICONS ---
 const iconEdit = '<svg class="icon w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125" /></svg>';
 const iconTrash = '<svg class="icon w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916" /></svg>';
-function aksiSantri(idx){ return `<div class="flex justify-center gap-1"><button onclick="bukaEditSantri(${idx})" title="Edit" class="w-8 h-8 flex items-center justify-center rounded-lg border border-teal text-teal hover:bg-teal-soft">${iconEdit}</button><button onclick="bukaDeleteSantri(${idx})" title="Hapus" class="w-8 h-8 flex items-center justify-center rounded-lg bg-red-50 text-red-600 hover:bg-red-100">${iconTrash}</button></div>`; }
-function aksiGuru(idx){ return `<div class="flex justify-center gap-1"><button onclick="bukaEditGuru(${idx})" title="Edit" class="w-8 h-8 flex items-center justify-center rounded-lg border border-teal text-teal hover:bg-teal-soft">${iconEdit}</button><button onclick="bukaDeleteGuru(${idx})" title="Hapus" class="w-8 h-8 flex items-center justify-center rounded-lg bg-red-50 text-red-600 hover:bg-red-100">${iconTrash}</button></div>`; }
+function aksiSantri(idx){ return `<div class="flex justify-center gap-1 whitespace-nowrap"><button onclick="bukaEditSantri(${idx})" title="Edit" class="w-8 h-8 shrink-0 flex items-center justify-center rounded-lg border border-teal text-teal">${iconEdit}</button><button onclick="bukaDeleteSantri(${idx})" title="Hapus" class="w-8 h-8 shrink-0 flex items-center justify-center rounded-lg bg-red-50 text-red-600">${iconTrash}</button></div>`; }
+function aksiGuru(idx){ return `<div class="flex justify-center gap-1 whitespace-nowrap"><button onclick="bukaEditGuru(${idx})" title="Edit" class="w-8 h-8 shrink-0 flex items-center justify-center rounded-lg border border-teal text-teal">${iconEdit}</button><button onclick="bukaDeleteGuru(${idx})" title="Hapus" class="w-8 h-8 shrink-0 flex items-center justify-center rounded-lg bg-red-50 text-red-600">${iconTrash}</button></div>`; }
 
 // --- SANTRI ---
 function getSantri(){ return JSON.parse(localStorage.getItem('santri')||'[]'); }
@@ -157,7 +192,7 @@ function loadSantri(){
   let all=getSantri(); let q=(document.getElementById('cariSantri').value||'').toLowerCase(); let data=all.filter(s=>(s.nama+' '+s.nis).toLowerCase().includes(q));
   document.getElementById('totalSantri').innerText=all.length; document.getElementById('badgeSantri').innerText=all.length; document.getElementById('countSantri').innerText=all.length;
   document.getElementById('kosongSantri').style.display=data.length?'none':'block';
-  document.getElementById('tbodySantri').innerHTML=data.map(s=>{ let idx=all.indexOf(s); return `<tr class="border-b border-slate-100"><td class="py-3 px-2"><div class="flex items-center gap-2"><span class="w-8 h-8 flex items-center justify-center rounded-full bg-teal-mint text-teal-deep font-bold text-xs">${s.nama.charAt(0).toUpperCase()}</span><span class="font-medium">${s.nama}</span></div></td><td class="py-3 px-2">${s.nis}</td><td class="py-3 px-2"><span class="px-2 py-1 rounded-full text-xs ${s.jk==='L'?'bg-blue-50 text-blue-600':'bg-pink-50 text-pink-600'}">${s.jk==='L'?'Laki-laki':'Perempuan'}</span></td><td class="py-3 px-2">${formatTgl(s.tgl)}</td><td class="py-3 px-2"><span class="px-2 py-1 rounded-full bg-teal-mint text-teal-deep text-xs font-medium">${hitungUmur(s.tgl)}</span></td><td class="py-3 px-2">${s.hp||'-'}</td><td class="py-3 px-2">${aksiSantri(idx)}</td></tr>`; }).join('');
+  document.getElementById('tbodySantri').innerHTML=data.map(s=>{ let idx=all.indexOf(s); return `<tr class="border-b border-slate-100"><td class="py-3 px-3 whitespace-nowrap"><div class="flex items-center gap-2 whitespace-nowrap"><span class="w-8 h-8 shrink-0 flex items-center justify-center rounded-full bg-teal-mint text-teal-deep font-bold text-xs">${s.nama.charAt(0).toUpperCase()}</span><span class="font-medium whitespace-nowrap">${s.nama}</span></div></td><td class="py-3 px-3 whitespace-nowrap">${s.nis}</td><td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-1 rounded-full text-xs whitespace-nowrap ${s.jk==='L'?'bg-blue-50 text-blue-600':'bg-pink-50 text-pink-600'}">${s.jk==='L'?'Laki-laki':'Perempuan'}</span></td><td class="py-3 px-3 whitespace-nowrap">${formatTgl(s.tgl)}</td><td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-1 rounded-full bg-teal-mint text-teal-deep text-xs font-medium whitespace-nowrap">${hitungUmur(s.tgl)}</span></td><td class="py-3 px-3 whitespace-nowrap">${s.hp||'-'}</td><td class="py-3 px-3 whitespace-nowrap">${aksiSantri(idx)}</td></tr>`; }).join('');
 }
 function simpanSantri(){ let nama=document.getElementById('s-nama').value.trim(); if(!nama) return alert('Isi nama dulu'); let d=getSantri(); d.push({nama, nis:document.getElementById('s-nis').value, jk:document.getElementById('s-jk').value, tgl:document.getElementById('s-tgl').value, hp:document.getElementById('s-hp').value, alamat:document.getElementById('s-alamat').value}); setSantri(d); closeModal('modalCreateSantri'); resetFormSantri(); loadSantri(); loadGuru(); showToast('toastSantri','Santri berhasil ditambahkan!'); }
 function bukaEditSantri(idx){ let s=getSantri()[idx]; document.getElementById('se-id').value=idx; document.getElementById('se-nama').value=s.nama; document.getElementById('se-nis').value=s.nis; document.getElementById('se-jk').value=s.jk; document.getElementById('se-tgl').value=s.tgl||''; document.getElementById('se-hp').value=s.hp||''; document.getElementById('se-alamat').value=s.alamat||''; openModal('modalEditSantri'); }
@@ -173,7 +208,7 @@ function loadGuru(){
   let all=getGuru(); let q=(document.getElementById('cariGuru').value||'').toLowerCase(); let data=all.filter(g=>(g.nama+' '+g.nip+' '+g.mapel).toLowerCase().includes(q));
   document.getElementById('totalGuru').innerText=all.length; document.getElementById('badgeGuru').innerText=all.length; document.getElementById('countGuru').innerText=all.length;
   document.getElementById('kosongGuru').style.display=data.length?'none':'block';
-  document.getElementById('tbodyGuru').innerHTML=data.map(g=>{ let idx=all.indexOf(g); return `<tr class="border-b border-slate-100"><td class="py-3 px-2"><div class="flex items-center gap-2"><span class="w-8 h-8 flex items-center justify-center rounded-full bg-teal-mint text-teal-deep font-bold text-xs">${g.nama.charAt(0).toUpperCase()}</span><span class="font-medium">${g.nama}</span></div></td><td class="py-3 px-2">${g.nip}</td><td class="py-3 px-2"><span class="px-2 py-1 rounded-full text-xs ${g.jk==='L'?'bg-blue-50 text-blue-600':'bg-pink-50 text-pink-600'}">${g.jk==='L'?'Laki-laki':'Perempuan'}</span></td><td class="py-3 px-2">${formatTgl(g.tgl)}</td><td class="py-3 px-2"><span class="px-2 py-1 rounded-full bg-teal-mint text-teal-deep text-xs font-medium">${hitungUmur(g.tgl)}</span></td><td class="py-3 px-2"><span class="px-2 py-1 rounded-full bg-amber-50 text-amber-700 text-xs">${g.mapel}</span></td><td class="py-3 px-2">${g.hp||'-'}</td><td class="py-3 px-2">${aksiGuru(idx)}</td></tr>`; }).join('');
+  document.getElementById('tbodyGuru').innerHTML=data.map(g=>{ let idx=all.indexOf(g); return `<tr class="border-b border-slate-100"><td class="py-3 px-3 whitespace-nowrap"><div class="flex items-center gap-2 whitespace-nowrap"><span class="w-8 h-8 shrink-0 flex items-center justify-center rounded-full bg-teal-mint text-teal-deep font-bold text-xs">${g.nama.charAt(0).toUpperCase()}</span><span class="font-medium whitespace-nowrap">${g.nama}</span></div></td><td class="py-3 px-3 whitespace-nowrap">${g.nip}</td><td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-1 rounded-full text-xs whitespace-nowrap ${g.jk==='L'?'bg-blue-50 text-blue-600':'bg-pink-50 text-pink-600'}">${g.jk==='L'?'Laki-laki':'Perempuan'}</span></td><td class="py-3 px-3 whitespace-nowrap">${formatTgl(g.tgl)}</td><td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-1 rounded-full bg-teal-mint text-teal-deep text-xs font-medium whitespace-nowrap">${hitungUmur(g.tgl)}</span></td><td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-1 rounded-full bg-amber-50 text-amber-700 text-xs whitespace-nowrap">${g.mapel}</span></td><td class="py-3 px-3 whitespace-nowrap">${g.hp||'-'}</td><td class="py-3 px-3 whitespace-nowrap">${aksiGuru(idx)}</td></tr>`; }).join('');
 }
 function simpanGuru(){ let nama=document.getElementById('g-nama').value.trim(); if(!nama) return alert('Isi nama dulu'); let d=getGuru(); d.push({nama, nip:document.getElementById('g-nip').value, jk:document.getElementById('g-jk').value, tgl:document.getElementById('g-tgl').value, hp:document.getElementById('g-hp').value, mapel:document.getElementById('g-mapel').value, alamat:document.getElementById('g-alamat').value}); setGuru(d); closeModal('modalCreateGuru'); resetFormGuru(); loadGuru(); loadSantri(); showToast('toastGuru','Guru berhasil ditambahkan!'); }
 function bukaEditGuru(idx){ let g=getGuru()[idx]; document.getElementById('ge-id').value=idx; document.getElementById('ge-nama').value=g.nama; document.getElementById('ge-nip').value=g.nip; document.getElementById('ge-jk').value=g.jk; document.getElementById('ge-tgl').value=g.tgl||''; document.getElementById('ge-hp').value=g.hp||''; document.getElementById('ge-mapel').value=g.mapel; document.getElementById('ge-alamat').value=g.alamat||''; openModal('modalEditGuru'); }
