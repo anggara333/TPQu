@@ -5,49 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TPQu</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = { theme: { extend: { colors: { teal: { DEFAULT:'#0D9488', dark:'#0F766E', deep:'#134E4A', mint:'#CCFBF1', soft:'#F0FDFD' } } } } }
-</script>
+<script>tailwind.config={theme:{extend:{colors:{teal:{DEFAULT:'#0D9488',dark:'#0F766E',deep:'#134E4A',mint:'#CCFBF1',soft:'#F0FDFD'}}}}}</script>
 <style>
-  #drawer{ transition: transform .28s ease; }
-  #overlay{ transition: opacity .28s ease; }
+  #drawer{transition:transform .28s ease} #overlay{transition:opacity .28s ease}
   .page{display:none} .page.active{display:block}
-  .menu-active{ background:#0D9488 !important; color:white !important; }
-  .menu-active svg{ color:white !important; }
+  .menu-active{background:#0D9488!important;color:white!important}
+  .modal{display:none} .modal.open{display:block}
 </style>
 </head>
 <body class="bg-[#E9F1F0] text-slate-700 overflow-x-hidden">
 
-<!-- OVERLAY -->
 <div id="overlay" onclick="closeDrawer()" class="fixed inset-0 bg-black/40 z-40 opacity-0 pointer-events-none"></div>
-
-<!-- DRAWER ANDROID - BISA DI-DRAG -->
-<aside id="drawer" class="fixed left-0 top-0 h-full w-[270px] max-w-[85vw] bg-[#F6FBFA] p-4 shadow-xl z-50 -translate-x-full flex flex-col">
+<aside id="drawer" class="fixed left-0 top-0 h-full w-[270px] bg-[#F6FBFA] p-4 shadow-xl z-50 -translate-x-full flex flex-col">
   <div class="flex items-center justify-between mb-6">
-    <span class="flex items-center gap-2 font-bold text-xl text-teal-deep">
-      <span class="w-9 h-9 bg-teal rounded-xl flex items-center justify-center text-white text-sm">TQ</span> TPQu
-    </span>
+    <span class="flex items-center gap-2 font-bold text-xl text-teal-deep"><span class="w-9 h-9 bg-teal rounded-xl flex items-center justify-center text-white text-sm">TQ</span> TPQu</span>
     <button onclick="closeDrawer()" class="text-2xl px-1">&times;</button>
   </div>
   <nav class="flex flex-col gap-1">
-    <button onclick="showPage('beranda')" id="m-beranda" class="menu-active flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left">
-      🏠 Beranda
-    </button>
-    <button onclick="showPage('santri')" id="m-santri" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-teal-mint text-left">
-      👥 Santri <span id="badgeSantri" class="ml-auto bg-teal text-white text-xs px-2 py-0.5 rounded-full">0</span>
-    </button>
-    <button onclick="showPage('guru')" id="m-guru" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-teal-mint text-left">
-      🎓 Guru
-    </button>
-    <button onclick="showPage('pelajaran')" id="m-pelajaran" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-teal-mint text-left">
-      📖 Pelajaran
-    </button>
+    <button onclick="showPage('beranda')" id="m-beranda" class="menu-active flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left">🏠 Beranda</button>
+    <button onclick="showPage('santri')" id="m-santri" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-teal-mint text-left">👥 Santri <span id="badgeSantri" class="ml-auto bg-teal text-white text-xs px-2 py-0.5 rounded-full">0</span></button>
+    <button onclick="showPage('guru')" id="m-guru" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-teal-mint text-left">🎓 Guru <span id="badgeGuru" class="ml-auto bg-teal text-white text-xs px-2 py-0.5 rounded-full">0</span></button>
+    <button onclick="showPage('pelajaran')" id="m-pelajaran" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-teal-mint text-left">📖 Pelajaran</button>
   </nav>
   <div class="mt-auto text-center text-xs text-slate-400">© 2026 TPQu • Offline</div>
 </aside>
 
-<!-- HEADER -->
-<header class="bg-white/90 backdrop-blur border-b border-teal-100 sticky top-0 z-30">
+<header class="bg-white/90 border-b border-teal-100 sticky top-0 z-30">
   <div class="flex items-center gap-2 px-4 py-2">
     <button onclick="openDrawer()" class="p-2 border border-teal text-teal rounded-lg bg-white">☰</button>
     <span id="judul" class="font-bold text-teal-deep">Beranda</span>
@@ -55,134 +38,120 @@ tailwind.config = { theme: { extend: { colors: { teal: { DEFAULT:'#0D9488', dark
   </div>
 </header>
 
-<!-- AREA GESER BUAT BUKA DRAWER - swipe dari kiri -->
-<div id="edge" class="fixed left-0 top-0 h-full w-[18px] z-30"></div>
-
 <main class="p-4">
-
-  <!-- ============ PAGE BERANDA ============ -->
+  <!-- BERANDA -->
   <div id="page-beranda" class="page active">
     <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
       <h1 class="text-xl font-bold text-teal-deep">👋 <span id="sapa">Selamat Datang</span>, Admin!</h1>
       <p class="text-slate-500 mt-1 mb-4">Selamat datang di TPQu. Kelola santri, guru, dan pelajaran dalam satu tempat.</p>
       <div class="flex gap-2 flex-wrap">
         <button onclick="showPage('santri')" class="bg-teal text-white px-4 py-2 rounded-xl text-sm font-medium">👥 Lihat Santri</button>
-        <button onclick="showPage('santri'); document.getElementById('formSantri').scrollIntoView({behavior:'smooth'})" class="border border-teal text-teal px-4 py-2 rounded-xl text-sm font-medium">+ Tambah Santri</button>
+        <button onclick="showPage('guru')" class="border border-teal text-teal px-4 py-2 rounded-xl text-sm font-medium">🎓 Lihat Guru</button>
       </div>
     </div>
-
     <div class="grid grid-cols-1 gap-4">
-      <div onclick="showPage('santri')" class="bg-white rounded-2xl shadow-sm p-5">
-        <div class="flex items-center gap-2 mb-1"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint text-xl">👥</span><h2 class="font-bold text-teal-deep">Santri</h2><span class="ml-auto text-xs bg-teal-mint px-2 py-1 rounded-full"><span id="countSantri">0</span> santri</span></div>
-        <p class="text-slate-500 text-sm">Data santri, absensi, dan nilai.</p>
-      </div>
-      <div onclick="showPage('guru')" class="bg-white rounded-2xl shadow-sm p-5">
-        <div class="flex items-center gap-2 mb-1"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint text-xl">🎓</span><h2 class="font-bold text-teal-deep">Guru</h2></div>
-        <p class="text-slate-500 text-sm">Data guru dan pengajar.</p>
-      </div>
-      <div onclick="showPage('pelajaran')" class="bg-white rounded-2xl shadow-sm p-5">
-        <div class="flex items-center gap-2 mb-1"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint text-xl">📖</span><h2 class="font-bold text-teal-deep">Pelajaran</h2></div>
-        <p class="text-slate-500 text-sm">Jadwal dan mata pelajaran.</p>
-      </div>
+      <div onclick="showPage('santri')" class="bg-white rounded-2xl shadow-sm p-5"><div class="flex items-center gap-2"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint text-xl">👥</span><h2 class="font-bold text-teal-deep">Santri</h2><span class="ml-auto text-xs bg-teal-mint px-2 py-1 rounded-full"><span id="countSantri">0</span> santri</span></div><p class="text-slate-500 text-sm mt-1">Data santri, absensi, dan nilai.</p></div>
+      <div onclick="showPage('guru')" class="bg-white rounded-2xl shadow-sm p-5"><div class="flex items-center gap-2"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint text-xl">🎓</span><h2 class="font-bold text-teal-deep">Guru</h2><span class="ml-auto text-xs bg-teal-mint px-2 py-1 rounded-full"><span id="countGuru">0</span> guru</span></div><p class="text-slate-500 text-sm mt-1">Data guru dan pengajar.</p></div>
+      <div onclick="showPage('pelajaran')" class="bg-white rounded-2xl shadow-sm p-5"><div class="flex items-center gap-2"><span class="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-mint text-xl">📖</span><h2 class="font-bold text-teal-deep">Pelajaran</h2></div><p class="text-slate-500 text-sm mt-1">Jadwal dan mata pelajaran.</p></div>
     </div>
   </div>
 
-  <!-- ============ PAGE SANTRI ============ -->
+  <!-- SANTRI -->
   <div id="page-santri" class="page">
-    <div id="formSantri" class="bg-white rounded-2xl shadow-sm p-5 mb-4">
-      <h2 class="font-bold text-teal-deep mb-3">Tambah Santri</h2>
-      <input id="nama" placeholder="Nama Santri" class="w-full border rounded-xl px-3 py-2.5 mb-2">
-      <select id="jk" class="w-full border rounded-xl px-3 py-2.5 mb-2"><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select>
-      <input id="tgl" type="date" class="w-full border rounded-xl px-3 py-2.5 mb-2">
-      <input id="hp" placeholder="No HP (opsional)" class="w-full border rounded-xl px-3 py-2.5 mb-3">
-      <button onclick="tambahSantri()" class="w-full bg-teal text-white py-2.5 rounded-xl font-medium">Simpan Santri</button>
-    </div>
-    <div class="bg-white rounded-2xl shadow-sm p-5">
-      <h2 class="font-bold text-teal-deep mb-3">Daftar Santri</h2>
-      <div id="list" class="flex flex-col gap-2"></div>
-      <p id="kosong" class="text-slate-400 text-sm text-center py-4">Belum ada santri. Tambah dulu di atas.</p>
+    <div class="bg-white/90 border border-teal-100/60 rounded-2xl shadow-sm p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div><h1 class="text-xl font-bold text-teal-deep">Data Santri</h1><p class="text-slate-500 text-sm">Total: <span id="totalSantri">0</span> santri</p></div>
+        <button onclick="openModal('modalCreateSantri')" class="bg-teal text-white px-4 py-2 rounded-xl text-sm font-medium">+ Tambah Santri</button>
+      </div>
+      <input oninput="loadSantri()" id="cariSantri" placeholder="🔍 Cari nama / NIS..." class="w-full border rounded-xl px-3 py-2.5 mb-3">
+      <div id="toastSantri" class="hidden mb-3 p-3 rounded-xl bg-teal-mint text-teal-deep text-sm"></div>
+      <div class="overflow-x-auto hidden sm:block"><table class="w-full text-sm"><thead><tr class="text-left border-b border-teal-100 text-teal-deep"><th class="py-3 px-2 text-center">Nama</th><th class="py-3 px-2 text-center">NIS</th><th class="py-3 px-2 text-center">JK</th><th class="py-3 px-2 text-center">Tgl Lahir</th><th class="py-3 px-2 text-center">Umur</th><th class="py-3 px-2 text-center">No HP</th><th class="py-3 px-2 text-right">Aksi</th></tr></thead><tbody id="tbodySantri"></tbody></table></div>
+      <div id="listCardSantri" class="flex flex-col gap-2 sm:hidden"></div>
+      <p id="kosongSantri" class="py-8 text-center text-slate-400 text-sm">Belum ada santri. Klik Tambah Santri dulu.</p>
     </div>
   </div>
 
-  <!-- ============ PAGE GURU / PELAJARAN ============ -->
-  <div id="page-guru" class="page"><div class="bg-white rounded-2xl p-6 text-center"><div class="text-4xl mb-2">🎓</div><h2 class="font-bold">Guru</h2><p class="text-slate-500 text-sm mt-1">Segera hadir di versi offline.</p></div></div>
-  <div id="page-pelajaran" class="page"><div class="bg-white rounded-2xl p-6 text-center"><div class="text-4xl mb-2">📖</div><h2 class="font-bold">Pelajaran</h2><p class="text-slate-500 text-sm mt-1">Segera hadir di versi offline.</p></div></div>
+  <!-- GURU - SAMA PERSIS KAYAK SANTRI -->
+  <div id="page-guru" class="page">
+    <div class="bg-white/90 border border-teal-100/60 rounded-2xl shadow-sm p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div><h1 class="text-xl font-bold text-teal-deep">Data Guru</h1><p class="text-slate-500 text-sm">Total: <span id="totalGuru">0</span> guru</p></div>
+        <button onclick="openModal('modalCreateGuru')" class="bg-teal text-white px-4 py-2 rounded-xl text-sm font-medium">+ Tambah Guru</button>
+      </div>
+      <input oninput="loadGuru()" id="cariGuru" placeholder="🔍 Cari nama / NIP..." class="w-full border rounded-xl px-3 py-2.5 mb-3">
+      <div id="toastGuru" class="hidden mb-3 p-3 rounded-xl bg-teal-mint text-teal-deep text-sm"></div>
+      <div class="overflow-x-auto hidden sm:block"><table class="w-full text-sm"><thead><tr class="text-left border-b border-teal-100 text-teal-deep"><th class="py-3 px-2 text-center">Nama</th><th class="py-3 px-2 text-center">NIP</th><th class="py-3 px-2 text-center">JK</th><th class="py-3 px-2 text-center">Tgl Lahir</th><th class="py-3 px-2 text-center">Umur</th><th class="py-3 px-2 text-center">Mapel</th><th class="py-3 px-2 text-center">No HP</th><th class="py-3 px-2 text-right">Aksi</th></tr></thead><tbody id="tbodyGuru"></tbody></table></div>
+      <div id="listCardGuru" class="flex flex-col gap-2 sm:hidden"></div>
+      <p id="kosongGuru" class="py-8 text-center text-slate-400 text-sm">Belum ada guru. Klik Tambah Guru dulu.</p>
+    </div>
+  </div>
 
+  <div id="page-pelajaran" class="page"><div class="bg-white rounded-2xl p-6 text-center"><div class="text-4xl mb-2">📖</div><h2 class="font-bold">Pelajaran</h2><p class="text-slate-500 text-sm">Segera hadir.</p></div></div>
 </main>
 
+<!-- MODAL SANTRI: CREATE / EDIT / DELETE -->
+<div id="modalCreateSantri" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalCreateSantri')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-lg bg-white rounded-2xl p-6 max-h-[90vh] overflow-y-auto"><div class="flex justify-between mb-4"><h2 class="font-bold text-lg text-teal-deep">Tambah Santri</h2><button onclick="closeModal('modalCreateSantri')" class="text-2xl">&times;</button></div><div class="space-y-3"><div><label class="text-sm font-medium">Nama *</label><input id="s-nama" class="w-full border rounded-xl px-3 py-2"></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">NIS *</label><input id="s-nis" readonly class="w-full border rounded-xl px-3 py-2 bg-slate-50"></div><div><label class="text-sm font-medium">Jenis Kelamin *</label><select id="s-jk" class="w-full border rounded-xl px-3 py-2"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">Tanggal Lahir</label><input id="s-tgl" type="date" class="w-full border rounded-xl px-3 py-2"></div><div><label class="text-sm font-medium">No HP</label><input id="s-hp" class="w-full border rounded-xl px-3 py-2"></div></div><div><label class="text-sm font-medium">Alamat</label><textarea id="s-alamat" rows="2" class="w-full border rounded-xl px-3 py-2"></textarea></div><div class="flex justify-end gap-2"><button onclick="closeModal('modalCreateSantri')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="simpanSantri()" class="px-4 py-2 rounded-xl bg-teal text-white text-sm font-medium">Simpan</button></div></div></div></div>
+<div id="modalEditSantri" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalEditSantri')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-lg bg-white rounded-2xl p-6 max-h-[90vh] overflow-y-auto"><div class="flex justify-between mb-4"><h2 class="font-bold text-lg text-teal-deep">Edit Santri - <span id="se-judul"></span></h2><button onclick="closeModal('modalEditSantri')" class="text-2xl">&times;</button></div><input type="hidden" id="se-id"><div class="space-y-3"><div><label class="text-sm font-medium">Nama *</label><input id="se-nama" class="w-full border rounded-xl px-3 py-2"></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">NIS *</label><input id="se-nis" readonly class="w-full border rounded-xl px-3 py-2 bg-slate-50"></div><div><label class="text-sm font-medium">Jenis Kelamin *</label><select id="se-jk" class="w-full border rounded-xl px-3 py-2"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">Tanggal Lahir</label><input id="se-tgl" type="date" class="w-full border rounded-xl px-3 py-2"></div><div><label class="text-sm font-medium">No HP</label><input id="se-hp" class="w-full border rounded-xl px-3 py-2"></div></div><div><label class="text-sm font-medium">Alamat</label><textarea id="se-alamat" rows="2" class="w-full border rounded-xl px-3 py-2"></textarea></div><div class="flex justify-end gap-2"><button onclick="closeModal('modalEditSantri')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="updateSantri()" class="px-4 py-2 rounded-xl bg-teal text-white text-sm font-medium">Update</button></div></div></div></div>
+<div id="modalDeleteSantri" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalDeleteSantri')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-sm bg-white rounded-2xl p-6 text-center"><div class="w-16 h-16 mx-auto mb-3 flex items-center justify-center rounded-full bg-red-50 text-3xl">🗑️</div><h2 class="font-bold text-lg">Hapus Santri?</h2><p class="text-sm text-slate-500 mt-1">Yakin mau hapus <b id="sd-nama"></b><br>NIS: <span id="sd-nis"></span> ?</p><input type="hidden" id="sd-id"><div class="flex gap-2 mt-5"><button onclick="closeModal('modalDeleteSantri')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="hapusSantri()" class="flex-1 px-4 py-2.5 rounded-xl bg-red-500 text-white text-sm">Ya, Hapus</button></div></div></div>
+
+<!-- MODAL GURU: CREATE / EDIT / DELETE - SAMA KAYAK SANTRI -->
+<div id="modalCreateGuru" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalCreateGuru')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-lg bg-white rounded-2xl p-6 max-h-[90vh] overflow-y-auto"><div class="flex justify-between mb-4"><h2 class="font-bold text-lg text-teal-deep">Tambah Guru</h2><button onclick="closeModal('modalCreateGuru')" class="text-2xl">&times;</button></div><div class="space-y-3"><div><label class="text-sm font-medium">Nama *</label><input id="g-nama" class="w-full border rounded-xl px-3 py-2"></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">NIP *</label><input id="g-nip" readonly class="w-full border rounded-xl px-3 py-2 bg-slate-50"></div><div><label class="text-sm font-medium">Jenis Kelamin *</label><select id="g-jk" class="w-full border rounded-xl px-3 py-2"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">Tanggal Lahir</label><input id="g-tgl" type="date" class="w-full border rounded-xl px-3 py-2"></div><div><label class="text-sm font-medium">No HP</label><input id="g-hp" class="w-full border rounded-xl px-3 py-2"></div></div><div><label class="text-sm font-medium">Mata Pelajaran</label><select id="g-mapel" class="w-full border rounded-xl px-3 py-2"><option>Iqro</option><option>Al-Quran</option><option>Bahasa Arab</option><option>Akhlak</option><option>Fiqih</option><option>Lainnya</option></select></div><div><label class="text-sm font-medium">Alamat</label><textarea id="g-alamat" rows="2" class="w-full border rounded-xl px-3 py-2"></textarea></div><div class="flex justify-end gap-2"><button onclick="closeModal('modalCreateGuru')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="simpanGuru()" class="px-4 py-2 rounded-xl bg-teal text-white text-sm font-medium">Simpan</button></div></div></div></div>
+<div id="modalEditGuru" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalEditGuru')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-lg bg-white rounded-2xl p-6 max-h-[90vh] overflow-y-auto"><div class="flex justify-between mb-4"><h2 class="font-bold text-lg text-teal-deep">Edit Guru - <span id="ge-judul"></span></h2><button onclick="closeModal('modalEditGuru')" class="text-2xl">&times;</button></div><input type="hidden" id="ge-id"><div class="space-y-3"><div><label class="text-sm font-medium">Nama *</label><input id="ge-nama" class="w-full border rounded-xl px-3 py-2"></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">NIP *</label><input id="ge-nip" readonly class="w-full border rounded-xl px-3 py-2 bg-slate-50"></div><div><label class="text-sm font-medium">Jenis Kelamin *</label><select id="ge-jk" class="w-full border rounded-xl px-3 py-2"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-sm font-medium">Tanggal Lahir</label><input id="ge-tgl" type="date" class="w-full border rounded-xl px-3 py-2"></div><div><label class="text-sm font-medium">No HP</label><input id="ge-hp" class="w-full border rounded-xl px-3 py-2"></div></div><div><label class="text-sm font-medium">Mata Pelajaran</label><select id="ge-mapel" class="w-full border rounded-xl px-3 py-2"><option>Iqro</option><option>Al-Quran</option><option>Bahasa Arab</option><option>Akhlak</option><option>Fiqih</option><option>Lainnya</option></select></div><div><label class="text-sm font-medium">Alamat</label><textarea id="ge-alamat" rows="2" class="w-full border rounded-xl px-3 py-2"></textarea></div><div class="flex justify-end gap-2"><button onclick="closeModal('modalEditGuru')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="updateGuru()" class="px-4 py-2 rounded-xl bg-teal text-white text-sm font-medium">Update</button></div></div></div></div>
+<div id="modalDeleteGuru" class="modal fixed inset-0 z-50"><div class="absolute inset-0 bg-black/40" onclick="closeModal('modalDeleteGuru')"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-sm bg-white rounded-2xl p-6 text-center"><div class="w-16 h-16 mx-auto mb-3 flex items-center justify-center rounded-full bg-red-50 text-3xl">🗑️</div><h2 class="font-bold text-lg">Hapus Guru?</h2><p class="text-sm text-slate-500 mt-1">Yakin mau hapus <b id="gd-nama"></b><br>NIP: <span id="gd-nip"></span> ?</p><input type="hidden" id="gd-id"><div class="flex gap-2 mt-5"><button onclick="closeModal('modalDeleteGuru')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 text-sm">Batal</button><button onclick="hapusGuru()" class="flex-1 px-4 py-2.5 rounded-xl bg-red-500 text-white text-sm">Ya, Hapus</button></div></div></div>
+
 <script>
-// --- DRAWER DRAG ---
-let startX = 0, dragging = false;
-const drawer = document.getElementById('drawer');
-const overlay = document.getElementById('overlay');
+// --- DRAWER + PAGE ---
+let startX=0, dragging=false;
+function openDrawer(){ document.getElementById('drawer').style.transform='translateX(0)'; let o=document.getElementById('overlay'); o.style.opacity='1'; o.style.pointerEvents='auto'; }
+function closeDrawer(){ document.getElementById('drawer').style.transform='translateX(-100%)'; let o=document.getElementById('overlay'); o.style.opacity='0'; o.style.pointerEvents='none'; }
+document.addEventListener('touchstart', e=>{ startX=e.touches[0].clientX; if(startX<25) dragging=true; },{passive:true});
+document.addEventListener('touchmove', e=>{ if(dragging && e.touches[0].clientX>30) openDrawer(); },{passive:true});
+document.addEventListener('touchend', ()=>dragging=false);
+function showPage(p){ document.querySelectorAll('.page').forEach(el=>el.classList.remove('active')); document.getElementById('page-'+p).classList.add('active'); document.querySelectorAll('nav button').forEach(b=>b.classList.remove('menu-active')); document.getElementById('m-'+p)?.classList.add('menu-active'); document.getElementById('judul').innerText=p.charAt(0).toUpperCase()+p.slice(1); closeDrawer(); window.scrollTo({top:0}); }
+let jam=new Date().getHours(); document.getElementById('sapa').innerText = jam>=5&&jam<11?'Selamat Pagi':jam>=11&&jam<15?'Selamat Siang':jam>=15&&jam<18?'Selamat Sore':'Selamat Malam';
 
-function openDrawer(){
-  drawer.style.transform = 'translateX(0)';
-  overlay.style.opacity = '1'; overlay.style.pointerEvents = 'auto';
-}
-function closeDrawer(){
-  drawer.style.transform = 'translateX(-100%)';
-  overlay.style.opacity = '0'; overlay.style.pointerEvents = 'none';
-}
-// Swipe dari pinggir kiri buat buka
-document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; if(startX < 25) dragging = true; }, {passive:true});
-document.addEventListener('touchmove', e => { if(!dragging) return; let x = e.touches[0].clientX; if(x > 30) openDrawer(); }, {passive:true});
-document.addEventListener('touchend', () => dragging = false);
-// Swipe ke kiri buat nutup drawer
-drawer.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
-drawer.addEventListener('touchmove', e => { if(startX - e.touches[0].clientX > 70) closeDrawer(); }, {passive:true});
+// --- UMUM ---
+function openModal(id){ if(id==='modalCreateSantri') document.getElementById('s-nis').value=buatNIS(); if(id==='modalCreateGuru') document.getElementById('g-nip').value=buatNIP(); document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function showToast(id,msg){ let t=document.getElementById(id); t.innerText=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),3000); }
+function hitungUmur(tgl){ if(!tgl) return '-'; let l=new Date(tgl), n=new Date(); let y=n.getFullYear()-l.getFullYear(), m=n.getMonth()-l.getMonth(), d=n.getDate()-l.getDate(); if(d<0){ m--; d+=new Date(n.getFullYear(),n.getMonth(),0).getDate(); } if(m<0){ y--; m+=12; } return y+' thn '+m+' bln '+d+' hr'; }
+function formatTgl(t){ if(!t) return '-'; return new Date(t).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}); }
 
-// --- NAVIGASI PAGE ---
-function showPage(p){
-  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('menu-active'));
-  document.getElementById('m-'+p)?.classList.add('menu-active');
-  document.getElementById('judul').innerText = p.charAt(0).toUpperCase() + p.slice(1);
-  closeDrawer(); window.scrollTo({top:0});
+// --- SANTRI ---
+function getSantri(){ return JSON.parse(localStorage.getItem('santri')||'[]'); }
+function setSantri(d){ localStorage.setItem('santri', JSON.stringify(d)); }
+function buatNIS(){ let nis, data=getSantri(); do{ nis=String(Math.floor(1000000000+Math.random()*9000000000)); }while(data.some(s=>s.nis===nis)); return nis; }
+function loadSantri(){
+  let all=getSantri(); let q=(document.getElementById('cariSantri').value||'').toLowerCase(); let data=all.filter(s=>(s.nama+' '+s.nis).toLowerCase().includes(q));
+  document.getElementById('totalSantri').innerText=all.length; document.getElementById('badgeSantri').innerText=all.length; document.getElementById('countSantri').innerText=all.length;
+  document.getElementById('kosongSantri').style.display=data.length?'none':'block';
+  document.getElementById('tbodySantri').innerHTML=data.map(s=>{ let idx=all.indexOf(s); return `<tr class="border-b border-slate-100"><td class="py-3 px-2"><div class="flex items-center gap-2"><span class="w-8 h-8 flex items-center justify-center rounded-full bg-teal-mint text-teal-deep font-bold text-xs">${s.nama.charAt(0).toUpperCase()}</span><span class="font-medium">${s.nama}</span></div></td><td class="py-3 px-2">${s.nis}</td><td class="py-3 px-2"><span class="px-2 py-1 rounded-full text-xs ${s.jk==='L'?'bg-blue-50 text-blue-600':'bg-pink-50 text-pink-600'}">${s.jk==='L'?'Laki-laki':'Perempuan'}</span></td><td class="py-3 px-2">${formatTgl(s.tgl)}</td><td class="py-3 px-2"><span class="px-2 py-1 rounded-full bg-teal-mint text-teal-deep text-xs font-medium">${hitungUmur(s.tgl)}</span></td><td class="py-3 px-2">${s.hp||'-'}</td><td class="py-3 px-2"><div class="flex justify-end gap-1"><button onclick="bukaEditSantri(${idx})" class="px-3 py-1.5 rounded-lg border border-teal text-teal text-xs">Edit</button><button onclick="bukaDeleteSantri(${idx})" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs">Hapus</button></div></td></tr>`; }).join('');
+  document.getElementById('listCardSantri').innerHTML=data.map(s=>{ let idx=all.indexOf(s); return `<div class="border rounded-2xl p-3"><div class="flex justify-between"><b>${s.nama}</b><span class="text-xs ${s.jk==='L'?'bg-blue-50 text-blue-600':'bg-pink-50 text-pink-600'} px-2 py-0.5 rounded-full">${s.jk==='L'?'Laki-laki':'Perempuan'}</span></div><p class="text-xs text-slate-500 mt-1">NIS: ${s.nis} • ${formatTgl(s.tgl)} • ${hitungUmur(s.tgl)} • ${s.hp||'-'}</p><div class="flex gap-2 mt-2"><button onclick="bukaEditSantri(${idx})" class="flex-1 border border-teal text-teal py-1.5 rounded-lg text-xs">Edit</button><button onclick="bukaDeleteSantri(${idx})" class="flex-1 bg-red-50 text-red-600 py-1.5 rounded-lg text-xs">Hapus</button></div></div>`; }).join('');
 }
+function simpanSantri(){ let nama=document.getElementById('s-nama').value.trim(); if(!nama) return alert('Isi nama dulu'); let d=getSantri(); d.push({nama, nis:document.getElementById('s-nis').value, jk:document.getElementById('s-jk').value, tgl:document.getElementById('s-tgl').value, hp:document.getElementById('s-hp').value, alamat:document.getElementById('s-alamat').value}); setSantri(d); closeModal('modalCreateSantri'); document.getElementById('s-nama').value=''; loadSantri(); loadGuru(); showToast('toastSantri','Santri berhasil ditambahkan!'); }
+function bukaEditSantri(idx){ let s=getSantri()[idx]; document.getElementById('se-id').value=idx; document.getElementById('se-judul').innerText=s.nama; document.getElementById('se-nama').value=s.nama; document.getElementById('se-nis').value=s.nis; document.getElementById('se-jk').value=s.jk; document.getElementById('se-tgl').value=s.tgl||''; document.getElementById('se-hp').value=s.hp||''; document.getElementById('se-alamat').value=s.alamat||''; openModal('modalEditSantri'); }
+function updateSantri(){ let idx=Number(document.getElementById('se-id').value); let d=getSantri(); d[idx]={nama:document.getElementById('se-nama').value, nis:document.getElementById('se-nis').value, jk:document.getElementById('se-jk').value, tgl:document.getElementById('se-tgl').value, hp:document.getElementById('se-hp').value, alamat:document.getElementById('se-alamat').value}; setSantri(d); closeModal('modalEditSantri'); loadSantri(); showToast('toastSantri','Santri berhasil diupdate!'); }
+function bukaDeleteSantri(idx){ let s=getSantri()[idx]; document.getElementById('sd-id').value=idx; document.getElementById('sd-nama').innerText=s.nama; document.getElementById('sd-nis').innerText=s.nis; openModal('modalDeleteSantri'); }
+function hapusSantri(){ let d=getSantri(); d.splice(Number(document.getElementById('sd-id').value),1); setSantri(d); closeModal('modalDeleteSantri'); loadSantri(); loadGuru(); showToast('toastSantri','Santri berhasil dihapus!'); }
 
-// --- SAPAAN ---
-let jam = new Date().getHours();
-document.getElementById('sapa').innerText = jam>=5&&jam<11?'Selamat Pagi':jam>=11&&jam<15?'Selamat Siang':jam>=15&&jam<18?'Selamat Sore':'Selamat Malam';
+// --- GURU - SAMA PERSIS LOGIKANYA ---
+function getGuru(){ return JSON.parse(localStorage.getItem('guru')||'[]'); }
+function setGuru(d){ localStorage.setItem('guru', JSON.stringify(d)); }
+function buatNIP(){ let nip, data=getGuru(); do{ nip='GR'+String(Math.floor(1000+Math.random()*9000)); }while(data.some(g=>g.nip===nip)); return nip; }
+function loadGuru(){
+  let all=getGuru(); let q=(document.getElementById('cariGuru').value||'').toLowerCase(); let data=all.filter(g=>(g.nama+' '+g.nip+' '+g.mapel).toLowerCase().includes(q));
+  document.getElementById('totalGuru').innerText=all.length; document.getElementById('badgeGuru').innerText=all.length; document.getElementById('countGuru').innerText=all.length;
+  document.getElementById('kosongGuru').style.display=data.length?'none':'block';
+  document.getElementById('tbodyGuru').innerHTML=data.map(g=>{ let idx=all.indexOf(g); return `<tr class="border-b border-slate-100"><td class="py-3 px-2"><div class="flex items-center gap-2"><span class="w-8 h-8 flex items-center justify-center rounded-full bg-teal-mint text-teal-deep font-bold text-xs">${g.nama.charAt(0).toUpperCase()}</span><span class="font-medium">${g.nama}</span></div></td><td class="py-3 px-2">${g.nip}</td><td class="py-3 px-2"><span class="px-2 py-1 rounded-full text-xs ${g.jk==='L'?'bg-blue-50 text-blue-600':'bg-pink-50 text-pink-600'}">${g.jk==='L'?'Laki-laki':'Perempuan'}</span></td><td class="py-3 px-2">${formatTgl(g.tgl)}</td><td class="py-3 px-2"><span class="px-2 py-1 rounded-full bg-teal-mint text-teal-deep text-xs font-medium">${hitungUmur(g.tgl)}</span></td><td class="py-3 px-2"><span class="px-2 py-1 rounded-full bg-amber-50 text-amber-700 text-xs">${g.mapel}</span></td><td class="py-3 px-2">${g.hp||'-'}</td><td class="py-3 px-2"><div class="flex justify-end gap-1"><button onclick="bukaEditGuru(${idx})" class="px-3 py-1.5 rounded-lg border border-teal text-teal text-xs">Edit</button><button onclick="bukaDeleteGuru(${idx})" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs">Hapus</button></div></td></tr>`; }).join('');
+  document.getElementById('listCardGuru').innerHTML=data.map(g=>{ let idx=all.indexOf(g); return `<div class="border rounded-2xl p-3"><div class="flex justify-between"><b>${g.nama}</b><span class="text-xs ${g.jk==='L'?'bg-blue-50 text-blue-600':'bg-pink-50 text-pink-600'} px-2 py-0.5 rounded-full">${g.jk==='L'?'Laki-laki':'Perempuan'}</span></div><p class="text-xs text-slate-500 mt-1">NIP: ${g.nip} • ${g.mapel} • ${formatTgl(g.tgl)} • ${hitungUmur(g.tgl)} • ${g.hp||'-'}</p><div class="flex gap-2 mt-2"><button onclick="bukaEditGuru(${idx})" class="flex-1 border border-teal text-teal py-1.5 rounded-lg text-xs">Edit</button><button onclick="bukaDeleteGuru(${idx})" class="flex-1 bg-red-50 text-red-600 py-1.5 rounded-lg text-xs">Hapus</button></div></div>`; }).join('');
+}
+function simpanGuru(){ let nama=document.getElementById('g-nama').value.trim(); if(!nama) return alert('Isi nama dulu'); let d=getGuru(); d.push({nama, nip:document.getElementById('g-nip').value, jk:document.getElementById('g-jk').value, tgl:document.getElementById('g-tgl').value, hp:document.getElementById('g-hp').value, mapel:document.getElementById('g-mapel').value, alamat:document.getElementById('g-alamat').value}); setGuru(d); closeModal('modalCreateGuru'); document.getElementById('g-nama').value=''; loadGuru(); loadSantri(); showToast('toastGuru','Guru berhasil ditambahkan!'); }
+function bukaEditGuru(idx){ let g=getGuru()[idx]; document.getElementById('ge-id').value=idx; document.getElementById('ge-judul').innerText=g.nama; document.getElementById('ge-nama').value=g.nama; document.getElementById('ge-nip').value=g.nip; document.getElementById('ge-jk').value=g.jk; document.getElementById('ge-tgl').value=g.tgl||''; document.getElementById('ge-hp').value=g.hp||''; document.getElementById('ge-mapel').value=g.mapel; document.getElementById('ge-alamat').value=g.alamat||''; openModal('modalEditGuru'); }
+function updateGuru(){ let idx=Number(document.getElementById('ge-id').value); let d=getGuru(); d[idx]={nama:document.getElementById('ge-nama').value, nip:document.getElementById('ge-nip').value, jk:document.getElementById('ge-jk').value, tgl:document.getElementById('ge-tgl').value, hp:document.getElementById('ge-hp').value, mapel:document.getElementById('ge-mapel').value, alamat:document.getElementById('ge-alamat').value}; setGuru(d); closeModal('modalEditGuru'); loadGuru(); showToast('toastGuru','Guru berhasil diupdate!'); }
+function bukaDeleteGuru(idx){ let g=getGuru()[idx]; document.getElementById('gd-id').value=idx; document.getElementById('gd-nama').innerText=g.nama; document.getElementById('gd-nip').innerText=g.nip; openModal('modalDeleteGuru'); }
+function hapusGuru(){ let d=getGuru(); d.splice(Number(document.getElementById('gd-id').value),1); setGuru(d); closeModal('modalDeleteGuru'); loadGuru(); loadSantri(); showToast('toastGuru','Guru berhasil dihapus!'); }
 
-// --- UMUR TAHUN BULAN HARI ---
-function hitungUmur(tgl){
-  if(!tgl) return '-';
-  let l = new Date(tgl), n = new Date();
-  let y = n.getFullYear()-l.getFullYear(), m = n.getMonth()-l.getMonth(), d = n.getDate()-l.getDate();
-  if(d<0){ m--; d += new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
-  if(m<0){ y--; m+=12; }
-  return y+' thn '+m+' bln '+d+' hr';
-}
-function load(){
-  let data = JSON.parse(localStorage.getItem('santri')||'[]');
-  document.getElementById('badgeSantri').innerText = data.length;
-  document.getElementById('countSantri').innerText = data.length;
-  document.getElementById('kosong').style.display = data.length ? 'none':'block';
-  document.getElementById('list').innerHTML = data.map((s,i)=>`
-    <div class="flex justify-between items-center border rounded-xl px-3 py-2.5">
-      <div><b>${s.nama}</b> <span class="text-xs bg-teal-mint px-1.5 py-0.5 rounded">${s.jk}</span><br>
-      <span class="text-xs text-slate-500">${s.tgl||'-'} • ${hitungUmur(s.tgl)} • ${s.hp||'-'}</span></div>
-      <button onclick="hapus(${i})" class="text-red-500 text-sm px-2">Hapus</button>
-    </div>`).join('');
-}
-function tambahSantri(){
-  let nama = document.getElementById('nama').value.trim();
-  let tgl = document.getElementById('tgl').value;
-  if(!nama) return alert('Isi nama dulu');
-  let data = JSON.parse(localStorage.getItem('santri')||'[]');
-  data.push({nama, jk:document.getElementById('jk').value, tgl, hp:document.getElementById('hp').value});
-  localStorage.setItem('santri', JSON.stringify(data));
-  document.getElementById('nama').value=''; document.getElementById('hp').value='';
-  load(); alert('Santri tersimpan!');
-}
-function hapus(i){
-  if(!confirm('Hapus santri ini?')) return;
-  let data = JSON.parse(localStorage.getItem('santri')||'[]');
-  data.splice(i,1); localStorage.setItem('santri', JSON.stringify(data)); load();
-}
-load();
+loadSantri(); loadGuru();
 </script>
 </body>
 </html>
