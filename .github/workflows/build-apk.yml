@@ -18,30 +18,31 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
       - name: Install deps
         run: npm install
 
       - name: Init Capacitor Android
         run: |
-          mkdir -p www
+          rm -rf android
           npx cap add android
           npx cap sync android
 
-      - name: Generate Icon TPQu
-        run: |
-          # Kalau ada icon.png, generate. Kalau belum ada, skip biar ngga merah
-          if [ -f "resources/icon.png" ]; then
-            npx @capacitor/assets generate --android --iconBackgroundColor '#0D9488' --iconBackgroundColorDark '#0D9488'
-            npx cap sync android
-          else
-            echo "icon.png belum ada, pakai icon default dulu"
-          fi
-
-      - name: Build APK
+      - name: Build APK - retry kalau kena 429
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          # Coba 3x, kalau kena 429 tunggu 30 detik lalu coba lagi
+          ./gradlew assembleDebug --stacktrace || sleep 30 && ./gradlew assembleDebug --stacktrace || sleep 60 && ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
